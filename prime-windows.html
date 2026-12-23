@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime windows in finite samples and the limiting totient distribution · King-ty</title>
+<meta name="description" content="同一个欧拉函数窗口，为何改变样本上限会让整除比例从趋于零变成趋于一？附中文导读与英文预印本。">
+<meta name="author" content="King-ty">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="canonical" href="https://king-ty.github.io/liouville-transitions/prime-windows.html">
+<meta name="citation_title" content="Prime windows in finite samples and the limiting totient distribution">
+<meta name="citation_author" content="King-ty">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Prime-Windows-v0.2.pdf">
+<meta name="citation_language" content="en">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --ink:#172f40; --muted:#506571; --teal:#006863; --rust:#9f4525;
+  --line:#ccd7d3; --wash:#eaf3ef; --page:#fbfaf6;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0;color:var(--ink);background:var(--page);font:17px/1.85 var(--sans);font-variant-numeric:tabular-nums}
+.wrap {width:min(90%,1060px);margin:auto}
+h1,h2,p,figure,dl,dd {margin:0}
+a {color:var(--teal);text-underline-offset:.26em;text-decoration-thickness:1px}
+a:hover {color:var(--rust)}
+a:focus-visible,summary:focus-visible {outline:3px solid var(--rust);outline-offset:4px}
+sub,sup {font-size:.72em;line-height:0}
+i,.math {font-family:var(--serif);font-size:1.11em;line-height:1}
+.nw,.math {white-space:nowrap}
+.math i {font-size:inherit}
+header,nav,.identity,.actions,footer {display:flex;align-items:center}
+header,footer {justify-content:space-between;border-color:var(--line);border-style:solid;border-width:0}
+header {padding:20px 0;border-bottom-width:1px}
+.identity {gap:.58rem;font:600 23px var(--serif);letter-spacing:-.03em}
+.identity svg {width:35px;height:30px}
+nav {gap:clamp(18px,3vw,36px);font-size:15px}
+nav a {text-decoration:none;color:var(--muted);padding:6px 0}
+nav a:hover {text-decoration:underline}
+nav a:last-child {color:var(--teal)}
+.hero {display:grid;grid-template-columns:1.52fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;padding:64px 0 56px}
+.meta,.label {color:var(--teal);letter-spacing:.05em;font-size:14px;font-weight:600}
+.meta {display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+time {font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:.02em;color:var(--muted)}
+h1 {font:400 clamp(38px,4.36vw,54px)/1.06 var(--serif);letter-spacing:-.038em;margin:14px 0 22px;text-wrap:balance}
+.lead {font-size:clamp(17px,1.6vw,19px);line-height:1.8;text-wrap:pretty}
+.actions {gap:12px;margin:24px 0 12px}
+.button {display:inline-flex;align-items:center;justify-content:center;gap:1.2em;padding:10px 18px;line-height:1.6;color:var(--teal);font-weight:600;border:1px solid var(--teal);border-radius:5px;text-decoration:none;white-space:nowrap}
+.button:first-child {color:white;background:var(--teal)}
+.button span {font:400 13px var(--sans);letter-spacing:.01em}
+.button:hover {background:var(--wash);color:var(--teal)}
+.button:first-child:hover {background:#004d4a;color:white}
+.small,figcaption,footer {font-size:14px;color:var(--muted);line-height:1.8}
+.graph {background:var(--wash);padding:25px 26px 23px;border-radius:5px}
+.graph h2 {font:600 18px/1.6 var(--sans);margin:0}
+.graph svg {display:block;width:100%;margin:8px auto 12px;font:16px var(--serif)}
+.point {color:var(--rust)}
+section+section {border-top:1px solid var(--line);padding:40px 0 44px}
+h2 {font:700 clamp(22px,2.65vw,30px)/1.5 var(--serif);letter-spacing:-.02em;text-wrap:balance;margin:6px 0 14px}
+p+p {margin-top:12px}
+.counts {display:grid;grid-template-columns:1fr 1fr;margin:26px 0 22px;gap:36px}
+.counts>div {border-top:2px solid currentColor;padding-top:12px;color:var(--rust)}
+.counts>div+div {color:var(--teal)}
+dt {font-size:16px;font-weight:600}
+dd {display:flex;align-items:baseline;gap:14px;font-size:16px}
+dd span {font:400 clamp(44px,5.4vw,62px)/1.16 var(--serif);letter-spacing:-.035em}
+details {margin-top:14px;font-size:15px}
+summary {cursor:pointer;color:var(--teal);width:fit-content;padding:5px 0}
+details p {max-width:48em;margin:9px 0;color:var(--muted)}
+.row {display:grid;grid-template-columns:1fr 2fr;gap:4%}
+.row p {max-width:43em}
+.row h2 {font-size:clamp(22px,2.2vw,27px)}
+.row .label {display:block}
+strong {font-weight:600}
+footer {border-top-width:1px;gap:14px;flex-wrap:wrap;padding:22px 0 36px}
+footer a {display:inline-block;padding:4px 0}
+@media (max-width:960px) {
+  .hero {grid-template-columns:1.23fr 1fr;gap:26px;padding:42px 0}
+  .graph {padding:18px}
+  .button {font-size:16px;gap:.7em;padding:10px 14px}
+  .row {grid-template-columns:1fr 2.2fr}
+}
+@media (max-width:780px) {
+  .wrap {max-width:610px}
+  .hero,.row {grid-template-columns:1fr}
+  .hero {padding:32px 0;gap:28px}
+  .row {gap:4px}
+  .graph {padding:20px 22px}
+  .graph svg {max-width:388px}
+  .counts {gap:20px}
+  .counts dd {gap:10px}
+  .counts dt {font-size:15px}
+  section+section {padding:30px 0}
+  h1 {font-size:clamp(35px,7.2vw,46px);margin:12px 0 16px}
+  nav {font-size:14px}
+}
+@media (max-width:530px) {
+  body {font-size:16px}
+  header {padding:12px 0}
+  .identity {font-size:21px;gap:6px}
+  .identity svg {width:28px}
+  nav {gap:16px;font-size:14px}
+  nav a:not(:last-child) {display:none}
+  .actions {gap:10px;margin:20px 0 10px}
+  .button {flex:1;padding:11px 4px;gap:.55em;font-size:15px}
+  .button span {font-size:12px}
+  .graph {padding:18px 16px}
+  .counts {gap:15px;margin:20px 0 18px}
+  .counts dd {align-items:start;flex-direction:column;gap:1px;font-size:14px;margin-top:5px}
+  .counts dt {font-size:14px}
+  dd span {font-size:clamp(38px,11vw,48px)}
+  footer {gap:6px;flex-direction:column;align-items:start}
+}
+@media print {
+  body {font-size:11pt;color:#111;background:white}
+  header {padding:0 0 8pt}
+  nav {display:none}
+  .wrap {width:100%;max-width:none}
+  .hero,.row {display:block;padding:16pt 0}
+  .graph {margin-top:15pt}
+  .graph svg {max-width:300pt}
+  .button:first-child {color:var(--teal);background:transparent}
+  section+section {padding:14pt 0}
+  .graph,.counts,.row {break-inside:avoid}
+}
+.bar{background:#d5e3df;height:10px;margin:8px 0 6px}
+.bar span{display:block;height:100%;background:currentColor;min-width:1px}
+.graph dl{margin:19px 0 22px}
+.graph dt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.graph dt span{font:400 34px/1.15 var(--serif);letter-spacing:-.03em}
+.graph dd{display:block;font:15px/1.5 var(--sans);color:var(--muted)}
+.cubic{color:var(--rust)}
+.quartic{color:var(--teal)}
+.ratio{color:var(--teal);font:400 clamp(18px,2.25vw,28px)/1.55 var(--serif);margin:18px 0}
+@media(max-width:530px){.graph dt span{font-size:30px}.graph dt{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="identity">
+    <svg viewBox="0 0 36 30" fill="none" stroke="#006863" stroke-width="2.6" aria-hidden="true">
+      <path d="M1 6h9v17h15V6h10"/><circle cx="17.5" cy="23" r="4" fill="#fbfaf6" stroke="#9f4525"/>
+    </svg>
+    King-ty
+  </div>
+  <nav aria-label="页面导航">
+    <a href="#why">主要结果</a>
+    <a href="#verify">验证范围</a>
+    <a href="./">Liouville 论文 ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <div class="meta">概率数论 · 预印本 v0.2 <time datetime="2026-12-24" lang="en">24 Dec 2026</time></div>
+      <h1 id="title" lang="en">Prime windows in finite samples and the limiting totient distribution</h1>
+      <p class="lead">给定素数 <i>p</i>，如果整数 <i>m</i> 的欧拉函数比值非常接近 1 − 1/<i>p</i>，能推断它是 <i>p</i> 的倍数吗？答案取决于样本取到哪里。</p>
+      <div class="actions">
+        <a class="button" href="Prime-Windows-zh-v0.2.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 <span>PDF ↗</span></a>
+        <a class="button" href="Prime-Windows-v0.2.pdf" type="application/pdf" hreflang="en">英文全文 <span>PDF ↗</span></a>
+      </div>
+      <p class="small">King-ty · AI 辅助研究 · 尚未经同行评审</p>
+    </div>
+    <figure class="graph">
+      <h2>命中整数里，503 的倍数占多少？</h2>
+      <dl>
+        <dt class="cubic">取到 503³ <span>0.32%</span></dt>
+        <dd><div class="bar cubic" aria-hidden="true"><span style="width:.324324%"></span></div>3 个，共 925 个命中</dd>
+        <dt class="quartic" style="margin-top:20px">取到 503⁴ <span>91.37%</span></dt>
+        <dd><div class="bar quartic" aria-hidden="true"><span style="width:91.37%"></span></div>7,209,291 个，共 7,890,074 个命中</dd>
+      </dl>
+      <figcaption>两组使用同一窗口，条形刻度均为 0 至 100%。计数方法见英文稿第 7 节。</figcaption>
+    </figure>
+  </section>
+  <section class="row" id="why" aria-labelledby="mechanism">
+    <div><div class="label">01　有限样本</div><h2 id="mechanism">上限改变了什么？</h2></div>
+    <div>
+      <p>欧拉函数 φ(<i>m</i>) 统计从 1 到 <i>m</i> 与 <i>m</i> 互素的整数个数。从 1 到 <i>X</i> 取所有正整数，每个满足下式的 <i>m</i> 记作一次命中。</p>
+      <p class="ratio">(1 − 1/<i>p</i>) e<sup>−1/<i>p</i>²</sup> ≤ φ(<i>m</i>)/<i>m</i> ≤ 1 − 1/<i>p</i></p>
+      <p>若命中整数含有素因子 <i>p</i>，其他不同的素因子就必须大于 <i>p</i>²。样本取到 <i>p</i>³ 时，只有 <i>p</i>、<i>p</i>²、<i>p</i>³ 这三个倍数能命中。取到 <i>p</i>⁴ 时，大量形如 <i>pq</i> 的整数进入样本，其中 <i>q</i> 是介于 <i>p</i>² 和 <i>p</i>³ 之间的素数。</p>
+      <p><strong>定理 1</strong> 证明，当 <i>p</i> 沿素数趋于无穷大，命中整数中 <i>p</i> 的倍数所占的比例，在这两种上限下分别趋于 0 和 1。</p>
+    </div>
+  </section>
+  <section class="row" id="limit" aria-labelledby="limits">
+    <div><div class="label">02　极限分布</div><h2 id="limits">缩窄窗口还能留下多少？</h2></div>
+    <div>
+      <p>把指数中的 1/<i>p</i>² 换成 1/<i>p</i>³，观察原先命中的整数有多少仍然命中。若样本上限为 <i>p</i>⁴，保留比例趋于 0。若先固定 <i>p</i> 让样本上限趋于无穷，再让 <i>p</i> 增大，保留比例趋于 2/3。</p>
+      <p>第 4、5 节把局部估计推广到一类强加性函数。第 6 节讨论这种极限分布与素数簇的关系。孪生素数猜想仍然开放。</p>
+    </div>
+  </section>
+  <section class="row" id="verify" aria-labelledby="verification">
+    <div><div class="label">03　验证范围</div><h2 id="verification">有哪些证据？</h2></div>
+    <div>
+      <p>各定理均有纸面证明。三次方上限下，对 2 至 100 的全部整数中心逐一核对了命中集合。四次方上限下，核对了不超过 43 的全部素数中心。上方算例通过素因子分解与素数区间计数获得。</p>
+      <p>本版的 Lean 核验覆盖欧拉函数极限模型的若干结论，包括 2/3 的保留比例。有限样本定理与一般局部估计尚未完成全篇形式化。</p>
+      <p class="small">OpenAI 语言模型参与选题、推导、写作、计算、形式化和内部复核。详见英文稿第 1.3 节。源码暂未公开。</p>
+    </div>
+  </section>
+</main>
+<footer><span>King-ty · 24 Dec 2026</span><a href="./">Liouville 符号和的首次取零 ↗</a></footer>
+</div>
+</body>
+</html>

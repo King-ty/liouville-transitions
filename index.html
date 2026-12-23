@@ -126,6 +126,11 @@ footer a {display:inline-block;padding:4px 0}
   section+section {padding:14pt 0}
   .graph,.counts,.row {break-inside:avoid}
 }
+.update{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+.update strong{color:var(--rust);font-size:14px}
+.update a:first-of-type{margin-right:auto;font-weight:600;text-decoration:none}
+.update a:last-child{font-size:14px}
+@media(max-width:780px){.update{gap:4px 12px}.update a:first-of-type{flex-basis:100%;order:1}.update a:last-child{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -144,6 +149,11 @@ footer a {display:inline-block;padding:4px 0}
     <a href="transitions-v0.1.html">旧稿 v0.1 ↗</a>
   </nav>
 </header>
+<aside class="update" aria-label="新预印本">
+  <strong>新论文 · 12 月 24 日</strong>
+  <a href="prime-windows.html">欧拉函数的局部分布　为什么样本上限会改变整除比例？ ↗</a>
+  <a href="Prime-Windows-v0.2.pdf">英文全文 PDF ↗</a>
+</aside>
 <main>
   <section class="hero" aria-labelledby="title">
     <div>
