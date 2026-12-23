@@ -1,57 +1,227 @@
 <!doctype html>
-<html lang="zh-Hans"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two transitions in a Liouville sum over prime complements · King-ty</title>
-<meta name="description" content="关于最大质因子门槛、Liouville 符号和与两处过渡的研究草稿。英文论文与中文导读。AI 辅助，尚未同行评议。">
-<meta name="author" content="King-ty"><meta name="theme-color" content="#f9f9f5">
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First zeros of a Liouville sum over prime complements · King-ty</title>
+<meta name="description" content="调高筛选门槛时，Liouville 符号和何时第一次取到零？通过有限算例、极限分布与最大偏差介绍 King-ty 的研究预印本。附中文导读和英文全文。">
+<meta name="author" content="King-ty">
+<meta name="theme-color" content="#fbfaf6">
 <link rel="canonical" href="https://king-ty.github.io/liouville-transitions/">
-<meta name="citation_title" content="Two transitions in a Liouville sum over prime complements">
+<meta name="citation_title" content="First zeros of a Liouville sum over prime complements">
 <meta name="citation_author" content="King-ty">
 <meta name="citation_publication_date" content="2026/12/23">
-<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Liouville-transitions-v0.1.pdf">
+<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Liouville-First-Zeros-v0.5.pdf">
 <meta name="citation_language" content="en">
 <link rel="icon" href="data:,">
 <style>
-:root{--fg:#172e32;--muted:#516361;--accent:#00665d;--rule:#ccd8d1;--paper:#f9f9f5}
-*{box-sizing:border-box}
-body{font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--fg);background:var(--paper);margin:0}
-main{width:min(90%,860px);margin:auto;padding:26px 0 44px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header,footer{border-bottom:1px solid var(--rule);padding:0 0 16px;color:var(--muted);font-size:14px}
-header strong{font-family:Georgia,serif;font-size:21px;color:var(--fg)}.tag{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent)}
-h1,h2,p,figure{margin:0}h1{font:normal clamp(34px,5.5vw,59px)/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.029em;margin:10px 0 16px;text-wrap:balance}h2{font-size:clamp(21px,3vw,28px);line-height:1.48;letter-spacing:-.015em;margin:6px 0 12px}
-section{margin:36px 0}.intro{color:var(--muted);font-size:18px}.badge{color:#954726}
-.buttons{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}a.button{display:inline-flex;align-items:center;gap:14px;font-weight:600;color:white;background:var(--accent);padding:10px 20px;border-radius:5px;text-decoration:none;border:1px solid var(--accent)}
-a.button span{font-weight:400;font-size:14px}a.button+ a.button{color:var(--accent);background:transparent}a.button:hover{box-shadow:0 0 0 3px #c9ded8}a:focus-visible,summary:focus-visible{outline:3px solid #c06a26;outline-offset:4px}
-.small,figcaption,details,footer{font-size:14px;color:var(--muted);line-height:1.75}.small{margin-top:14px}
-figure{background:white;border-top:3px solid var(--accent);padding:20px clamp(12px,4vw,34px) 22px}
-sup,sub{font-size:.74em;line-height:0}
-svg{display:block;width:100%;max-width:712px;margin:14px auto 4px;font:15px Arial,sans-serif;font-variant-numeric:tabular-nums}
-summary{color:var(--accent);cursor:pointer;padding-top:12px;font-weight:600}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin-top:10px;text-align:right}th,td{border-bottom:1px solid #e6eee9;padding:5px 4px}td:first-child,th:first-child{text-align:left}
-.textblock{margin:32px 0;border-top:1px solid var(--rule);padding-top:24px}.textblock p+p{margin-top:14px}footer{border:0;border-top:1px solid var(--rule);padding:16px 0}
-@media(max-width:540px){main{padding-top:16px}body{font-size:16px}.intro{font-size:16px}.buttons{gap:9px}a.button{padding:10px 14px;width:100%;justify-content:space-between}section{margin:25px 0}header{gap:3px}header .badge{width:100%}table{font-size:12px}th,td{padding:5px 1px}figure{margin:0 -6px}svg{font-size:18px}}
-@media print{main{padding:0;width:100%}figure,section{break-inside:avoid}a.button{background:white;color:var(--accent)}}
-</style></head><body><main>
-<header><strong>King-ty</strong><span>2026 年 12 月 23 日　·　v0.1.0</span><span class="badge">AI 辅助研究草稿　·　尚未同行评议</span></header>
-<section><div class="tag">ADDITIVE NUMBER THEORY</div>
-<h1 lang="en">Two transitions in a Liouville sum over prime complements</h1>
-<p class="intro">从一个偶数中减去每个小于它的奇素数。只保留最大质因子足够大的差值，若质因子个数为奇数，就记 −1，为偶数就记 +1。筛选门槛移动时，这些符号的和会怎样变化？</p>
-<div class="buttons"><a class="button" href="Liouville-transitions-v0.1.pdf" type="application/pdf">阅读英文论文<span>PDF　16 页 ↗</span></a><a class="button" href="Liouville-guide-zh-v0.1.pdf" type="application/pdf">先看中文导读<span>PDF　3 页 ↗</span></a></div>
-<p class="small">质因子按重数计算，只对不小于 2 的差值计分。本文研究几乎所有偶数的统计规律，尚未证明哥德巴赫猜想。</p>
-</section>
-<figure><div class="tag">01　/　有限计算</div>
-<h2>按能否被 3 整除分组，哪一组的均值更大？</h2>
-<p>要求最大质因子至少等于差值的平方根。将每个符号和归一化后，用 3 的倍数组均值减去其余偶数组均值。这个差值在相邻两段从 <strong style="color:#a34b29">−0.000417</strong> 变成 <strong style="color:#00665d">+0.018030</strong>。</p>
-<svg viewBox="0 0 696 298" role="img" aria-labelledby="plotTitle plotDesc" xmlns="http://www.w3.org/2000/svg"><title id="plotTitle">按 3 的整除性分组，归一化均值之差</title><desc id="plotDesc">k 从 22 到 29。差值在 k 等于 25 时仍为负，等于 26 时已为正。</desc><path d="M58 252 H680" stroke="#dce4de"/><text x="46" y="257" text-anchor="end" fill="#536867">−0.06</text><path d="M58 195 H680" stroke="#dce4de"/><text x="46" y="200" text-anchor="end" fill="#536867">−0.03</text><path d="M58 138 H680" stroke="#78918f"/><text x="46" y="143" text-anchor="end" fill="#536867">0</text><path d="M58 81 H680" stroke="#dce4de"/><text x="46" y="86" text-anchor="end" fill="#536867">0.03</text><path d="M58 24 H680" stroke="#dce4de"/><text x="46" y="29" text-anchor="end" fill="#536867">0.06</text><g><title>k = 22　Δ = −0.057303</title><rect x="77" y="138.000" width="38" height="108.875" fill="#ac502e"/></g><text x="96" y="279" text-anchor="middle" fill="#344744">22</text><g><title>k = 23　Δ = −0.034885</title><rect x="155" y="138.000" width="38" height="66.281" fill="#ac502e"/></g><text x="174" y="279" text-anchor="middle" fill="#344744">23</text><g><title>k = 24　Δ = −0.012997</title><rect x="233" y="138.000" width="38" height="24.694" fill="#ac502e"/></g><text x="252" y="279" text-anchor="middle" fill="#344744">24</text><g><title>k = 25　Δ = −0.000417</title><rect x="311" y="138.000" width="38" height="0.793" fill="#ac502e"/></g><text x="330" y="279" text-anchor="middle" fill="#344744">25</text><text x="330" y="160.79" text-anchor="middle" font-weight="600" fill="#ac502e">−0.000417</text><g><title>k = 26　Δ = +0.018030</title><rect x="389" y="103.743" width="38" height="34.257" fill="#006960"/></g><text x="408" y="279" text-anchor="middle" fill="#344744">26</text><text x="408" y="92.74" text-anchor="middle" font-weight="600" fill="#006960">+0.018030</text><g><title>k = 27　Δ = +0.032373</title><rect x="467" y="76.491" width="38" height="61.509" fill="#006960"/></g><text x="486" y="279" text-anchor="middle" fill="#344744">27</text><g><title>k = 28　Δ = +0.041954</title><rect x="545" y="58.287" width="38" height="79.713" fill="#006960"/></g><text x="564" y="279" text-anchor="middle" fill="#344744">28</text><g><title>k = 29　Δ = +0.048776</title><rect x="623" y="45.325" width="38" height="92.675" fill="#006960"/></g><text x="642" y="279" text-anchor="middle" fill="#344744">29</text></svg>
-<figcaption>横轴为 k，每段覆盖 2<sup>k</sup> &lt; n ≤ 2<sup>k+1</sup> 的偶数。纵轴为归一化均值之差。对 k = 25 和 26，另一次整数计算给出的误差区间分别严格落在零的下方和上方。后续各段是否一直为正，不能由这张图判断。</figcaption>
-<details><summary>查看八个区间的数值</summary><table><thead><tr><th>k</th><th>3 的倍数</th><th>其余偶数</th><th>均值差</th></tr></thead><tbody><tr><td>22</td><td>1.171884</td><td>1.229186</td><td style="color:#ac502e">−0.057303</td></tr><tr><td>23</td><td>1.211030</td><td>1.245914</td><td style="color:#ac502e">−0.034885</td></tr><tr><td>24</td><td>1.242201</td><td>1.255198</td><td style="color:#ac502e">−0.012997</td></tr><tr><td>25</td><td>1.268428</td><td>1.268845</td><td style="color:#ac502e">−0.000417</td></tr><tr><td>26</td><td>1.287558</td><td>1.269528</td><td style="color:#006960">+0.018030</td></tr><tr><td>27</td><td>1.302908</td><td>1.270535</td><td style="color:#006960">+0.032373</td></tr><tr><td>28</td><td>1.315175</td><td>1.273221</td><td style="color:#006960">+0.041954</td></tr><tr><td>29</td><td>1.324222</td><td>1.275446</td><td style="color:#006960">+0.048776</td></tr></tbody></table><p class="small">见正文第 7 节。三列各自取六位小数，显示的均值相减可能与最后一列略有出入。</p></details></figure>
-<section class="textblock"><div class="tag">02　/　解析论证</div>
-<h2>两个临界点来自经典的 Buchstab 函数</h2>
-<p>把门槛写成差值 m 的 θ 次方。在 θ ≈ 0.361896 附近，首项过零。草稿进一步推导了依赖偶数 n 的次项，用它描述符号变化的位置如何随 n 的质因子移动。</p>
-<p>在 θ = 1/2 附近，把门槛放宽到 √m / 2 时，根据草稿推导的极限分布，正值比例的极限落在 <strong>33.58359% 至 33.58611%</strong> 之间。在最大的实测区间 2<sup>29</sup> &lt; n ≤ 2<sup>30</sup>，正值比例为 <strong>36.92%</strong>。极限估计没有给出这个有限区间的误差保证。</p></section>
-<section class="textblock"><div class="tag">03　/　复核范围</div>
-<h2>哪些结论仍需检验？</h2>
-<p>Lean 4 检查了 39 条有限命题和 9 个例子。解析部分仍需同行检查，尤其是移动门槛下能否共用同一例外集、临界点附近的误差估计，以及按整除条件取平均的步骤。稿件未主张发现这些临界点的优先权。</p>
-<p class="small">本页公开英文预印本和中文导读。文中提及的计算程序、原始数据与 Lean 证明保留在私有研究仓库。</p>
-<p class="small" lang="en">This page provides the preprint and a Chinese guide. The code, data and Lean proofs referenced in the paper remain private. King-ty directed the investigation. OpenAI language models assisted extensively with derivations, code, formal proofs, writing and internal review. The analytic arguments await external review. The results allow exceptional targets and do not establish the binary Goldbach conjecture.</p></section>
-<footer><span>King-ty　·　研究草稿 v0.1.0</span><span>23 December 2026</span></footer>
-</main></body></html>
+:root {
+  --ink:#172f40; --muted:#506571; --teal:#006863; --rust:#9f4525;
+  --line:#ccd7d3; --wash:#eaf3ef; --page:#fbfaf6;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0;color:var(--ink);background:var(--page);font:17px/1.85 var(--sans);font-variant-numeric:tabular-nums}
+.wrap {width:min(90%,1060px);margin:auto}
+h1,h2,p,figure,dl,dd {margin:0}
+a {color:var(--teal);text-underline-offset:.26em;text-decoration-thickness:1px}
+a:hover {color:var(--rust)}
+a:focus-visible,summary:focus-visible {outline:3px solid var(--rust);outline-offset:4px}
+sub,sup {font-size:.72em;line-height:0}
+i,.math {font-family:var(--serif);font-size:1.11em;line-height:1}
+.nw,.math {white-space:nowrap}
+.math i {font-size:inherit}
+header,nav,.identity,.actions,footer {display:flex;align-items:center}
+header,footer {justify-content:space-between;border-color:var(--line);border-style:solid;border-width:0}
+header {padding:20px 0;border-bottom-width:1px}
+.identity {gap:.58rem;font:600 23px var(--serif);letter-spacing:-.03em}
+.identity svg {width:35px;height:30px}
+nav {gap:clamp(18px,3vw,36px);font-size:15px}
+nav a {text-decoration:none;color:var(--muted);padding:6px 0}
+nav a:hover {text-decoration:underline}
+nav a:last-child {color:var(--teal)}
+.hero {display:grid;grid-template-columns:1.52fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;padding:64px 0 56px}
+.meta,.label {color:var(--teal);letter-spacing:.05em;font-size:14px;font-weight:600}
+.meta {display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+time {font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:.02em;color:var(--muted)}
+h1 {font:400 clamp(38px,4.36vw,54px)/1.06 var(--serif);letter-spacing:-.038em;margin:14px 0 22px;text-wrap:balance}
+.lead {font-size:clamp(17px,1.6vw,19px);line-height:1.8;text-wrap:pretty}
+.actions {gap:12px;margin:24px 0 12px}
+.button {display:inline-flex;align-items:center;justify-content:center;gap:1.2em;padding:10px 18px;line-height:1.6;color:var(--teal);font-weight:600;border:1px solid var(--teal);border-radius:5px;text-decoration:none;white-space:nowrap}
+.button:first-child {color:white;background:var(--teal)}
+.button span {font:400 13px var(--sans);letter-spacing:.01em}
+.button:hover {background:var(--wash);color:var(--teal)}
+.button:first-child:hover {background:#004d4a;color:white}
+.small,figcaption,footer {font-size:14px;color:var(--muted);line-height:1.8}
+.graph {background:var(--wash);padding:25px 26px 23px;border-radius:5px}
+.graph h2 {font:600 18px/1.6 var(--sans);margin:0}
+.graph svg {display:block;width:100%;margin:8px auto 12px;font:16px var(--serif)}
+.point {color:var(--rust)}
+section+section {border-top:1px solid var(--line);padding:40px 0 44px}
+h2 {font:700 clamp(22px,2.65vw,30px)/1.5 var(--serif);letter-spacing:-.02em;text-wrap:balance;margin:6px 0 14px}
+p+p {margin-top:12px}
+.counts {display:grid;grid-template-columns:1fr 1fr;margin:26px 0 22px;gap:36px}
+.counts>div {border-top:2px solid currentColor;padding-top:12px;color:var(--rust)}
+.counts>div+div {color:var(--teal)}
+dt {font-size:16px;font-weight:600}
+dd {display:flex;align-items:baseline;gap:14px;font-size:16px}
+dd span {font:400 clamp(44px,5.4vw,62px)/1.16 var(--serif);letter-spacing:-.035em}
+details {margin-top:14px;font-size:15px}
+summary {cursor:pointer;color:var(--teal);width:fit-content;padding:5px 0}
+details p {max-width:48em;margin:9px 0;color:var(--muted)}
+.row {display:grid;grid-template-columns:1fr 2fr;gap:4%}
+.row p {max-width:43em}
+.row h2 {font-size:clamp(22px,2.2vw,27px)}
+.row .label {display:block}
+strong {font-weight:600}
+footer {border-top-width:1px;gap:14px;flex-wrap:wrap;padding:22px 0 36px}
+footer a {display:inline-block;padding:4px 0}
+@media (max-width:960px) {
+  .hero {grid-template-columns:1.23fr 1fr;gap:26px;padding:42px 0}
+  .graph {padding:18px}
+  .button {font-size:16px;gap:.7em;padding:10px 14px}
+  .row {grid-template-columns:1fr 2.2fr}
+}
+@media (max-width:780px) {
+  .wrap {max-width:610px}
+  .hero,.row {grid-template-columns:1fr}
+  .hero {padding:32px 0;gap:28px}
+  .row {gap:4px}
+  .graph {padding:20px 22px}
+  .graph svg {max-width:388px}
+  .counts {gap:20px}
+  .counts dd {gap:10px}
+  .counts dt {font-size:15px}
+  section+section {padding:30px 0}
+  h1 {font-size:clamp(35px,7.2vw,46px);margin:12px 0 16px}
+  nav {font-size:14px}
+}
+@media (max-width:530px) {
+  body {font-size:16px}
+  header {padding:12px 0}
+  .identity {font-size:21px;gap:6px}
+  .identity svg {width:28px}
+  nav {gap:16px;font-size:14px}
+  nav a:not(:last-child) {display:none}
+  .actions {gap:10px;margin:20px 0 10px}
+  .button {flex:1;padding:11px 4px;gap:.55em;font-size:15px}
+  .button span {font-size:12px}
+  .graph {padding:18px 16px}
+  .counts {gap:15px;margin:20px 0 18px}
+  .counts dd {align-items:start;flex-direction:column;gap:1px;font-size:14px;margin-top:5px}
+  .counts dt {font-size:14px}
+  dd span {font-size:clamp(38px,11vw,48px)}
+  footer {gap:6px;flex-direction:column;align-items:start}
+}
+@media print {
+  body {font-size:11pt;color:#111;background:white}
+  header {padding:0 0 8pt}
+  nav {display:none}
+  .wrap {width:100%;max-width:none}
+  .hero,.row {display:block;padding:16pt 0}
+  .graph {margin-top:15pt}
+  .graph svg {max-width:300pt}
+  .button:first-child {color:var(--teal);background:transparent}
+  section+section {padding:14pt 0}
+  .graph,.counts,.row {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="identity">
+    <svg viewBox="0 0 36 30" fill="none" stroke="#006863" stroke-width="2.6" aria-hidden="true">
+      <path d="M1 6h9v17h15V6h10"/><circle cx="17.5" cy="23" r="4" fill="#fbfaf6" stroke="#9f4525"/>
+    </svg>
+    King-ty
+  </div>
+  <nav aria-label="页面导航">
+    <a href="#example">算例</a>
+    <a href="#result">主要结果</a>
+    <a href="#lean">验证范围</a>
+    <a href="transitions-v0.1.html">旧稿 v0.1 ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <div class="meta">数论预印本 · v0.5 <time datetime="2026-12-23" lang="en">23 Dec 2026</time></div>
+      <h1 id="title" lang="en">First zeros of a Liouville sum over prime complements</h1>
+      <p class="lead">逐步放宽筛选条件，Liouville 符号和会在什么时候第一次等于零？对一整段偶数，这些首次取零的门槛又如何分布？</p>
+      <div class="actions">
+        <a class="button" href="Liouville-First-Zeros-zh-v0.5.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 <span>PDF ↗</span></a>
+        <a class="button" href="Liouville-First-Zeros-v0.5.pdf" type="application/pdf" hreflang="en">英文全文 <span>PDF ↗</span></a>
+      </div>
+      <p class="small">King-ty · AI 辅助研究，尚未经同行评审</p>
+    </div>
+    <figure class="graph">
+      <h2>取零后，符号和还会回到正值</h2>
+      <svg viewBox="0 0 356 168" role="img" aria-labelledby="step-title step-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="step-title">偶数 600,100,118 的局部阶梯图</title>
+        <desc id="step-desc">在门槛 18845/9173 处，符号和从正一降为零，在 8799/4283 处回到正一。2.0544 位于两个端点之间。</desc>
+        <g stroke="#bdcfca" fill="none">
+          <path d="M32 42H344M32 114H344"/>
+          <path d="M104 42V124M260 42V124" stroke-dasharray="3 4"/>
+        </g>
+        <g fill="#506571" text-anchor="middle">
+          <text x="13" y="48">+1</text><text x="13" y="119">0</text>
+          <text x="104" y="146">18845/9173</text><text x="260" y="146">8799/4283</text>
+          <text x="341" y="146" font-style="italic">K</text>
+        </g>
+        <path d="M32 42H104M104 114H260M260 42H344" stroke="#006863" stroke-width="3.5" fill="none"/>
+        <g stroke="#006863" stroke-width="2.4" fill="#eaf3ef">
+          <circle cx="104" cy="42" r="4.6"/><circle cx="260" cy="114" r="4.6"/>
+          <circle cx="104" cy="114" r="4.6" fill="#006863"/><circle cx="260" cy="42" r="4.6" fill="#006863"/>
+        </g>
+        <path d="M185.34 48V114" stroke="#9f4525" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <circle cx="185.34" cy="114" r="5.5" fill="#9f4525" stroke="#eaf3ef" stroke-width="2"/>
+        <text x="185.34" y="33" fill="#9f4525" font-size="18" text-anchor="middle">2.0544</text>
+      </svg>
+      <figcaption><span class="math"><i>n</i> = 600,100,118</span> 在 <span class="point"><i>K</i> = 2.0544</span> 附近的局部图。实心点含端点，空心点不含端点。</figcaption>
+    </figure>
+  </section>
+
+  <section id="example" aria-labelledby="example-title">
+    <div class="label">01　有限算例</div>
+    <h2 id="example-title">有多少个偶数取过零？</h2>
+    <p>看 <span class="math">2<sup>19</sup> &lt; <i>n</i> ≤ 2<sup>20</sup></span> 内的 <strong>262,144</strong> 个偶数。将门槛 <i>K</i> 从 1 调到 2.0544。即使中途多次取零，同一个偶数也只计一次。</p>
+    <dl class="counts">
+      <div><dt>此刻恰好等于零</dt><dd><span>218</span>占 0.083%</dd></div>
+      <div><dt>截至此刻取过零</dt><dd><span>53,543</span>占 20.43%</dd></div>
+    </dl>
+    <p>若只看符号，此刻有 52,903 个取负，加上 218 个取零，合计 <strong>53,121</strong> 个非正。其中 12 个从未取过零。另有 434 个曾经取零，此刻已转正。两处调整后，取过零的共有 <span class="nw">53,121 − 12 + 434 = 53,543</span> 个。</p>
+    <details>
+      <summary>符号和怎么算？</summary>
+      <p>从偶数 <i>n</i> 中逐一减去奇素数 <i>r</i>，只看差值 <span class="math"><i>m</i> = <i>n</i> − <i>r</i> ≥ 2</span>。设 <i>p</i> 是 <i>m</i> 的最大质因子。当 <span class="math"><i>m</i> ≤ <i>Kp</i><sup>2</sup></span> 时，把 <i>m</i> 的符号计入总和。质因子个数为偶数记 +1，奇数记 −1，重复的因子也要数。</p>
+      <p>例如，45 = 3 × 3 × 5，最大质因子是 5。门槛升到 <span class="math">45/5<sup>2</sup> = 1.8</span> 时，这一项开始贡献 −1。</p>
+    </details>
+  </section>
+
+  <section class="row" id="result" aria-labelledby="result-title">
+    <div><div class="label">02　主要结果</div><h2 id="result-title">首次取零的分布</h2></div>
+    <div>
+      <p>从 <span class="math"><i>X</i> &lt; <i>n</i> ≤ 2<i>X</i></span> 中等概率选一个偶数，把 <i>K</i> 从 1 调到 4。对每个固定门槛，恰好等于零的比例随 <i>X</i> 增大而趋于零。若记录整个过程中取过零的偶数，比例却趋于一个正数。</p>
+      <p>论文推导出首次取零的极限分布。它从 <span class="math"><i>K</i><sub>0</sub> ≈ 2.0544521</span> 开始上升。算例里的 2.0544 略低于这一点，所以即使上面有 20.43% 的偶数取过零，这个比例的极限仍为零。</p>
+      <p>比较各个门槛下取过零的比例与对应的极限值，取误差绝对值的上确界。这个最大偏差的首项为 <span class="math">2<i>e</i><sup>−γ</sup> / ln ln <i>X</i></span>，其中 γ 是欧拉常数。</p>
+      <p>用欧拉函数分布还能给出更精确的近似。定理 3 刻画了减去这一近似后的余项。将余项乘以 <span class="math">ln <i>X</i> · ln ln <i>X</i></span>，其下极限为 0，上极限约为 1.25903。</p>
+    </div>
+  </section>
+
+  <section class="row" id="lean" aria-labelledby="lean-title">
+    <div><div class="label">03　验证范围</div><h2 id="lean-title">Lean 4 核验到哪一步？</h2></div>
+    <div>
+      <p>本版新增了最大偏差上下界的<strong>条件证明</strong>。在 Lean 中，逐个 <i>n</i> 的解析估计（<span lang="en">ScoreControl</span>，允许少量例外）、欧拉函数分布的一阶渐近律和常数范围是前提。由此可推出英文稿式（5）中 <span class="math"><i>B</i> = 3</span> 的情形。</p>
+      <p>定理 3 的条件证明还需要欧拉函数分布的更精确展开和弱形式的 <span class="nw" lang="en">Brun–Titchmarsh</span> 界。这些解析前提本身不在本次核验范围内，论文尚未完成全篇形式化。英文稿第 7.4 节列出具体前提和核验范围。</p>
+      <p class="small">本次从头编译了 52 个 Lean 文件，核对了 221 条公理报告。验证源码未公开。King-ty 主导研究。OpenAI 语言模型参与推导、计算、形式证明、写作与内部复核。</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>King-ty · 23 Dec 2026</span>
+  <a href="transitions-v0.1.html">旧稿 v0.1 · 两处过渡 ↗</a>
+</footer>
+</div>
+</body>
+</html>

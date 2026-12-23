@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two transitions in a Liouville sum over prime complements · King-ty</title>
+<meta name="description" content="关于最大质因子门槛、Liouville 符号和与两处过渡的研究草稿。英文论文与中文导读。AI 辅助，尚未同行评议。">
+<meta name="author" content="King-ty"><meta name="theme-color" content="#f9f9f5">
+<link rel="canonical" href="https://king-ty.github.io/liouville-transitions/transitions-v0.1.html">
+<meta name="citation_title" content="Two transitions in a Liouville sum over prime complements">
+<meta name="citation_author" content="King-ty">
+<meta name="citation_publication_date" content="2026/12/23">
+<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Liouville-transitions-v0.1.pdf">
+<meta name="citation_language" content="en">
+<link rel="icon" href="data:,">
+<style>
+:root{--fg:#172e32;--muted:#516361;--accent:#00665d;--rule:#ccd8d1;--paper:#f9f9f5}
+*{box-sizing:border-box}
+body{font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--fg);background:var(--paper);margin:0}
+main{width:min(90%,860px);margin:auto;padding:26px 0 44px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid var(--rule);padding:0 0 16px;color:var(--muted);font-size:14px}
+header strong{font-family:Georgia,serif;font-size:21px;color:var(--fg)}.tag{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent)}
+h1,h2,p,figure{margin:0}h1{font:normal clamp(34px,5.5vw,59px)/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.029em;margin:10px 0 16px;text-wrap:balance}h2{font-size:clamp(21px,3vw,28px);line-height:1.48;letter-spacing:-.015em;margin:6px 0 12px}
+section{margin:36px 0}.intro{color:var(--muted);font-size:18px}.badge{color:#954726}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}a.button{display:inline-flex;align-items:center;gap:14px;font-weight:600;color:white;background:var(--accent);padding:10px 20px;border-radius:5px;text-decoration:none;border:1px solid var(--accent)}
+a.button span{font-weight:400;font-size:14px}a.button+ a.button{color:var(--accent);background:transparent}a.button:hover{box-shadow:0 0 0 3px #c9ded8}a:focus-visible,summary:focus-visible{outline:3px solid #c06a26;outline-offset:4px}
+.small,figcaption,details,footer{font-size:14px;color:var(--muted);line-height:1.75}.small{margin-top:14px}
+figure{background:white;border-top:3px solid var(--accent);padding:20px clamp(12px,4vw,34px) 22px}
+sup,sub{font-size:.74em;line-height:0}
+svg{display:block;width:100%;max-width:712px;margin:14px auto 4px;font:15px Arial,sans-serif;font-variant-numeric:tabular-nums}
+summary{color:var(--accent);cursor:pointer;padding-top:12px;font-weight:600}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin-top:10px;text-align:right}th,td{border-bottom:1px solid #e6eee9;padding:5px 4px}td:first-child,th:first-child{text-align:left}
+.textblock{margin:32px 0;border-top:1px solid var(--rule);padding-top:24px}.textblock p+p{margin-top:14px}footer{border:0;border-top:1px solid var(--rule);padding:16px 0}
+@media(max-width:540px){main{padding-top:16px}body{font-size:16px}.intro{font-size:16px}.buttons{gap:9px}a.button{padding:10px 14px;width:100%;justify-content:space-between}section{margin:25px 0}header{gap:3px}header .badge{width:100%}table{font-size:12px}th,td{padding:5px 1px}figure{margin:0 -6px}svg{font-size:18px}}
+@media print{main{padding:0;width:100%}figure,section{break-inside:avoid}a.button{background:white;color:var(--accent)}}
+</style></head><body><main>
+<header><strong>King-ty</strong><span>2026 年 12 月 23 日　·　v0.1.0</span><span class="badge">AI 辅助研究草稿　·　尚未同行评议</span></header>
+<section><div class="tag">ADDITIVE NUMBER THEORY</div>
+<h1 lang="en">Two transitions in a Liouville sum over prime complements</h1>
+<p class="intro">从一个偶数中减去每个小于它的奇素数。只保留最大质因子足够大的差值，若质因子个数为奇数，就记 −1，为偶数就记 +1。筛选门槛移动时，这些符号的和会怎样变化？</p>
+<div class="buttons"><a class="button" href="Liouville-transitions-v0.1.pdf" type="application/pdf">阅读英文论文<span>PDF　16 页 ↗</span></a><a class="button" href="Liouville-guide-zh-v0.1.pdf" type="application/pdf">先看中文导读<span>PDF　3 页 ↗</span></a></div>
+<p class="small">质因子按重数计算，只对不小于 2 的差值计分。本文研究几乎所有偶数的统计规律，尚未证明哥德巴赫猜想。</p>
+</section>
+<figure><div class="tag">01　/　有限计算</div>
+<h2>按能否被 3 整除分组，哪一组的均值更大？</h2>
+<p>要求最大质因子至少等于差值的平方根。将每个符号和归一化后，用 3 的倍数组均值减去其余偶数组均值。这个差值在相邻两段从 <strong style="color:#a34b29">−0.000417</strong> 变成 <strong style="color:#00665d">+0.018030</strong>。</p>
+<svg viewBox="0 0 696 298" role="img" aria-labelledby="plotTitle plotDesc" xmlns="http://www.w3.org/2000/svg"><title id="plotTitle">按 3 的整除性分组，归一化均值之差</title><desc id="plotDesc">k 从 22 到 29。差值在 k 等于 25 时仍为负，等于 26 时已为正。</desc><path d="M58 252 H680" stroke="#dce4de"/><text x="46" y="257" text-anchor="end" fill="#536867">−0.06</text><path d="M58 195 H680" stroke="#dce4de"/><text x="46" y="200" text-anchor="end" fill="#536867">−0.03</text><path d="M58 138 H680" stroke="#78918f"/><text x="46" y="143" text-anchor="end" fill="#536867">0</text><path d="M58 81 H680" stroke="#dce4de"/><text x="46" y="86" text-anchor="end" fill="#536867">0.03</text><path d="M58 24 H680" stroke="#dce4de"/><text x="46" y="29" text-anchor="end" fill="#536867">0.06</text><g><title>k = 22　Δ = −0.057303</title><rect x="77" y="138.000" width="38" height="108.875" fill="#ac502e"/></g><text x="96" y="279" text-anchor="middle" fill="#344744">22</text><g><title>k = 23　Δ = −0.034885</title><rect x="155" y="138.000" width="38" height="66.281" fill="#ac502e"/></g><text x="174" y="279" text-anchor="middle" fill="#344744">23</text><g><title>k = 24　Δ = −0.012997</title><rect x="233" y="138.000" width="38" height="24.694" fill="#ac502e"/></g><text x="252" y="279" text-anchor="middle" fill="#344744">24</text><g><title>k = 25　Δ = −0.000417</title><rect x="311" y="138.000" width="38" height="0.793" fill="#ac502e"/></g><text x="330" y="279" text-anchor="middle" fill="#344744">25</text><text x="330" y="160.79" text-anchor="middle" font-weight="600" fill="#ac502e">−0.000417</text><g><title>k = 26　Δ = +0.018030</title><rect x="389" y="103.743" width="38" height="34.257" fill="#006960"/></g><text x="408" y="279" text-anchor="middle" fill="#344744">26</text><text x="408" y="92.74" text-anchor="middle" font-weight="600" fill="#006960">+0.018030</text><g><title>k = 27　Δ = +0.032373</title><rect x="467" y="76.491" width="38" height="61.509" fill="#006960"/></g><text x="486" y="279" text-anchor="middle" fill="#344744">27</text><g><title>k = 28　Δ = +0.041954</title><rect x="545" y="58.287" width="38" height="79.713" fill="#006960"/></g><text x="564" y="279" text-anchor="middle" fill="#344744">28</text><g><title>k = 29　Δ = +0.048776</title><rect x="623" y="45.325" width="38" height="92.675" fill="#006960"/></g><text x="642" y="279" text-anchor="middle" fill="#344744">29</text></svg>
+<figcaption>横轴为 k，每段覆盖 2<sup>k</sup> &lt; n ≤ 2<sup>k+1</sup> 的偶数。纵轴为归一化均值之差。对 k = 25 和 26，另一次整数计算给出的误差区间分别严格落在零的下方和上方。后续各段是否一直为正，不能由这张图判断。</figcaption>
+<details><summary>查看八个区间的数值</summary><table><thead><tr><th>k</th><th>3 的倍数</th><th>其余偶数</th><th>均值差</th></tr></thead><tbody><tr><td>22</td><td>1.171884</td><td>1.229186</td><td style="color:#ac502e">−0.057303</td></tr><tr><td>23</td><td>1.211030</td><td>1.245914</td><td style="color:#ac502e">−0.034885</td></tr><tr><td>24</td><td>1.242201</td><td>1.255198</td><td style="color:#ac502e">−0.012997</td></tr><tr><td>25</td><td>1.268428</td><td>1.268845</td><td style="color:#ac502e">−0.000417</td></tr><tr><td>26</td><td>1.287558</td><td>1.269528</td><td style="color:#006960">+0.018030</td></tr><tr><td>27</td><td>1.302908</td><td>1.270535</td><td style="color:#006960">+0.032373</td></tr><tr><td>28</td><td>1.315175</td><td>1.273221</td><td style="color:#006960">+0.041954</td></tr><tr><td>29</td><td>1.324222</td><td>1.275446</td><td style="color:#006960">+0.048776</td></tr></tbody></table><p class="small">见正文第 7 节。三列各自取六位小数，显示的均值相减可能与最后一列略有出入。</p></details></figure>
+<section class="textblock"><div class="tag">02　/　解析论证</div>
+<h2>两个临界点来自经典的 Buchstab 函数</h2>
+<p>把门槛写成差值 m 的 θ 次方。在 θ ≈ 0.361896 附近，首项过零。草稿进一步推导了依赖偶数 n 的次项，用它描述符号变化的位置如何随 n 的质因子移动。</p>
+<p>在 θ = 1/2 附近，把门槛放宽到 √m / 2 时，根据草稿推导的极限分布，正值比例的极限落在 <strong>33.58359% 至 33.58611%</strong> 之间。在最大的实测区间 2<sup>29</sup> &lt; n ≤ 2<sup>30</sup>，正值比例为 <strong>36.92%</strong>。极限估计没有给出这个有限区间的误差保证。</p></section>
+<section class="textblock"><div class="tag">03　/　复核范围</div>
+<h2>哪些结论仍需检验？</h2>
+<p>Lean 4 检查了 39 条有限命题和 9 个例子。解析部分仍需同行检查，尤其是移动门槛下能否共用同一例外集、临界点附近的误差估计，以及按整除条件取平均的步骤。稿件未主张发现这些临界点的优先权。</p>
+<p class="small">本页公开英文预印本和中文导读。文中提及的计算程序、原始数据与 Lean 证明保留在私有研究仓库。</p>
+<p class="small" lang="en">This page provides the preprint and a Chinese guide. The code, data and Lean proofs referenced in the paper remain private. King-ty directed the investigation. OpenAI language models assisted extensively with derivations, code, formal proofs, writing and internal review. The analytic arguments await external review. The results allow exceptional targets and do not establish the binary Goldbach conjecture.</p></section>
+<footer><span>King-ty　·　研究草稿 v0.1.0</span><span>23 December 2026</span></footer>
+</main></body></html>
