@@ -11,7 +11,7 @@
 <meta name="citation_title" content="Prime windows in finite samples and the limiting totient distribution">
 <meta name="citation_author" content="King-ty">
 <meta name="citation_publication_date" content="2026/12/24">
-<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Prime-Windows-v0.2.pdf">
+<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Prime-Windows-v0.2.1.pdf">
 <meta name="citation_language" content="en">
 <link rel="icon" href="data:,">
 <style>
@@ -156,12 +156,12 @@ footer a {display:inline-block;padding:4px 0}
 <main>
   <section class="hero" aria-labelledby="title">
     <div>
-      <div class="meta">概率数论 · 预印本 v0.2 <time datetime="2026-12-24" lang="en">24 Dec 2026</time></div>
+      <div class="meta">概率数论 · 预印本 v0.2.1 <time datetime="2026-12-24" lang="en">24 Dec 2026</time></div>
       <h1 id="title" lang="en">Prime windows in finite samples and the limiting totient distribution</h1>
       <p class="lead">给定素数 <i>p</i>，如果整数 <i>m</i> 的欧拉函数比值非常接近 1 − 1/<i>p</i>，能推断它是 <i>p</i> 的倍数吗？答案取决于样本取到哪里。</p>
       <div class="actions">
-        <a class="button" href="Prime-Windows-zh-v0.2.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 <span>PDF ↗</span></a>
-        <a class="button" href="Prime-Windows-v0.2.pdf" type="application/pdf" hreflang="en">英文全文 <span>PDF ↗</span></a>
+        <a class="button" href="Prime-Windows-zh-v0.2.1.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 <span>PDF ↗</span></a>
+        <a class="button" href="Prime-Windows-v0.2.1.pdf" type="application/pdf" hreflang="en">英文全文 <span>PDF ↗</span></a>
       </div>
       <p class="small">King-ty · AI 辅助研究 · 尚未经同行评审</p>
     </div>
@@ -188,7 +188,7 @@ footer a {display:inline-block;padding:4px 0}
   <section class="row" id="limit" aria-labelledby="limits">
     <div><div class="label">02　极限分布</div><h2 id="limits">缩窄窗口还能留下多少？</h2></div>
     <div>
-      <p>把指数中的 1/<i>p</i>² 换成 1/<i>p</i>³，观察原先命中的整数有多少仍然命中。若样本上限为 <i>p</i>⁴，保留比例趋于 0。若先固定 <i>p</i> 让样本上限趋于无穷，再让 <i>p</i> 增大，保留比例趋于 2/3。</p>
+      <p>把指数中的 1/<i>p</i>² 换成 1/<i>p</i>³，观察原先命中的整数有多少仍然命中。若样本上限为 <i>p</i>⁴，保留比例趋于 0。稍微放宽一点，缩到 2/<i>p</i>³ 时就能留下约一半。若先固定 <i>p</i> 让样本上限趋于无穷，再让 <i>p</i> 增大，保留比例趋于 2/3。</p>
       <p>第 4、5 节把局部估计推广到一类强加性函数。第 6 节讨论这种极限分布与素数簇的关系。孪生素数猜想仍然开放。</p>
     </div>
   </section>
@@ -196,8 +196,11 @@ footer a {display:inline-block;padding:4px 0}
     <div><div class="label">03　验证范围</div><h2 id="verification">有哪些证据？</h2></div>
     <div>
       <p>各定理均有纸面证明。三次方上限下，对 2 至 100 的全部整数中心逐一核对了命中集合。四次方上限下，核对了不超过 43 的全部素数中心。上方算例通过素因子分解与素数区间计数获得。</p>
-      <p>本版的 Lean 核验覆盖欧拉函数极限模型的若干结论，包括 2/3 的保留比例。有限样本定理与一般局部估计尚未完成全篇形式化。</p>
+      <p><strong>v0.2.1 新增的 Lean 证明</strong>覆盖定理 1 的两项整除比例及其收敛速度、定理 2 在三次方上限处对全部允许宽度的误差界、推论 3 的两个判据和定理 4 的逐项识别。英文稿第 7.1 节给出证明路线。</p>
+      <p>在四次方上限处，整除比例趋于 1、11/48 判据和缩到 1/<i>p</i>³ 后保留比例趋于零，都无需额外的解析数论前提。其余部分按结论分别使用短区间素数下界、素数定理或素数计数的两项估计。Lean 将这些经典结果列作前提。</p>
+      <p>一般样本上限的统一公式与一般加性函数的局部估计仍依靠纸面证明。极限模型中，Lean 已验证欧拉函数的若干情形，包括保留比例 2/3。相关工作的比较见第 1.2 节。</p>
       <p class="small">OpenAI 语言模型参与选题、推导、写作、计算、形式化和内部复核。详见英文稿第 1.3 节。源码暂未公开。</p>
+      <p class="small">上一版 v0.2　<a href="Prime-Windows-v0.2.pdf">英文全文</a>　<a href="Prime-Windows-zh-v0.2.pdf">中文导读</a></p>
     </div>
   </section>
 </main>
