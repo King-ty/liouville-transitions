@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strong adjacent sign changes in linear combinations of consecutive prime gaps · King-ty</title>
+<meta name="description" content="连续素数间隔的相邻强变号。用两组连续素数看局部峰和谷，了解正下密度定理、前向势和 Lean 4.36 的验证范围。附英文预印本和中文导读。">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="canonical" href="https://king-ty.github.io/liouville-transitions/sign-changes.html">
+<meta name="citation_title" content="Strong adjacent sign changes in linear combinations of consecutive prime gaps">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Sign-Changes-v0.1.0.pdf">
+<meta name="citation_language" content="en">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --ink:#172f40; --muted:#506571; --teal:#006863; --rust:#9f4525;
+  --line:#ccd7d3; --wash:#eaf3ef; --page:#fbfaf6;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0;color:var(--ink);background:var(--page);font:17px/1.85 var(--sans);font-variant-numeric:tabular-nums}
+.wrap {width:min(90%,1060px);margin:auto}
+h1,h2,p,figure,dl,dd {margin:0}
+a {color:var(--teal);text-underline-offset:.26em;text-decoration-thickness:1px}
+a:hover {color:var(--rust)}
+a:focus-visible,summary:focus-visible {outline:3px solid var(--rust);outline-offset:4px}
+sub,sup {font-size:.72em;line-height:0}
+i,.math {font-family:var(--serif);font-size:1.11em;line-height:1}
+.nw,.math {white-space:nowrap}
+.math i {font-size:inherit}
+header,nav,.identity,.actions,footer {display:flex;align-items:center}
+header,footer {justify-content:space-between;border-color:var(--line);border-style:solid;border-width:0}
+header {padding:20px 0;border-bottom-width:1px}
+.identity {gap:.58rem;font:600 23px var(--serif);letter-spacing:-.03em}
+.identity svg {width:35px;height:30px}
+nav {gap:clamp(18px,3vw,36px);font-size:15px}
+nav a {text-decoration:none;color:var(--muted);padding:6px 0}
+nav a:hover {text-decoration:underline}
+nav a:last-child {color:var(--teal)}
+.hero {display:grid;grid-template-columns:1.52fr 1fr;gap:clamp(30px,5vw,70px);align-items:center;padding:64px 0 56px}
+.meta,.label {color:var(--teal);letter-spacing:.05em;font-size:14px;font-weight:600}
+.meta {display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+time {font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:.02em;color:var(--muted)}
+h1 {font:400 clamp(38px,4.36vw,54px)/1.06 var(--serif);letter-spacing:-.038em;margin:14px 0 22px;text-wrap:balance}
+.lead {font-size:clamp(17px,1.6vw,19px);line-height:1.8;text-wrap:pretty}
+.actions {gap:12px;margin:24px 0 12px}
+.button {display:inline-flex;align-items:center;justify-content:center;gap:1.2em;padding:10px 18px;line-height:1.6;color:var(--teal);font-weight:600;border:1px solid var(--teal);border-radius:5px;text-decoration:none;white-space:nowrap}
+.button:first-child {color:white;background:var(--teal)}
+.button span {font:400 13px var(--sans);letter-spacing:.01em}
+.button:hover {background:var(--wash);color:var(--teal)}
+.button:first-child:hover {background:#004d4a;color:white}
+.small,figcaption,footer {font-size:14px;color:var(--muted);line-height:1.8}
+.graph {background:var(--wash);padding:25px 26px 23px;border-radius:5px}
+.graph h2 {font:600 18px/1.6 var(--sans);margin:0}
+.graph svg {display:block;width:100%;margin:8px auto 12px;font:16px var(--serif)}
+.point {color:var(--rust)}
+section+section {border-top:1px solid var(--line);padding:40px 0 44px}
+h2 {font:700 clamp(22px,2.65vw,30px)/1.5 var(--serif);letter-spacing:-.02em;text-wrap:balance;margin:6px 0 14px}
+p+p {margin-top:12px}
+.counts {display:grid;grid-template-columns:1fr 1fr;margin:26px 0 22px;gap:36px}
+.counts>div {border-top:2px solid currentColor;padding-top:12px;color:var(--rust)}
+.counts>div+div {color:var(--teal)}
+dt {font-size:16px;font-weight:600}
+dd {display:flex;align-items:baseline;gap:14px;font-size:16px}
+dd span {font:400 clamp(44px,5.4vw,62px)/1.16 var(--serif);letter-spacing:-.035em}
+details {margin-top:14px;font-size:15px}
+summary {cursor:pointer;color:var(--teal);width:fit-content;padding:5px 0}
+details p {max-width:48em;margin:9px 0;color:var(--muted)}
+.row {display:grid;grid-template-columns:1fr 2fr;gap:4%}
+.row p {max-width:43em}
+.row h2 {font-size:clamp(22px,2.2vw,27px)}
+.row .label {display:block}
+strong {font-weight:600}
+footer {border-top-width:1px;gap:14px;flex-wrap:wrap;padding:22px 0 36px}
+footer a {display:inline-block;padding:4px 0}
+@media (max-width:960px) {
+  .hero {grid-template-columns:1.23fr 1fr;gap:26px;padding:42px 0}
+  .graph {padding:18px}
+  .button {font-size:16px;gap:.7em;padding:10px 14px}
+  .row {grid-template-columns:1fr 2.2fr}
+}
+@media (max-width:780px) {
+  .wrap {max-width:610px}
+  .hero,.row {grid-template-columns:1fr}
+  .hero {padding:32px 0;gap:28px}
+  .row {gap:4px}
+  .graph {padding:20px 22px}
+  .graph svg {max-width:388px}
+  .counts {gap:20px}
+  .counts dd {gap:10px}
+  .counts dt {font-size:15px}
+  section+section {padding:30px 0}
+  h1 {font-size:clamp(35px,7.2vw,46px);margin:12px 0 16px}
+  nav {font-size:14px}
+}
+@media (max-width:530px) {
+  body {font-size:16px}
+  header {padding:12px 0}
+  .identity {font-size:21px;gap:6px}
+  .identity svg {width:28px}
+  nav {gap:16px;font-size:14px}
+  nav a:not(:last-child) {display:none}
+  .actions {gap:10px;margin:20px 0 10px}
+  .button {flex:1;padding:11px 4px;gap:.55em;font-size:15px}
+  .button span {font-size:12px}
+  .graph {padding:18px 16px}
+  .counts {gap:15px;margin:20px 0 18px}
+  .counts dd {align-items:start;flex-direction:column;gap:1px;font-size:14px;margin-top:5px}
+  .counts dt {font-size:14px}
+  dd span {font-size:clamp(38px,11vw,48px)}
+  footer {gap:6px;flex-direction:column;align-items:start}
+}
+@media print {
+  body {font-size:11pt;color:#111;background:white}
+  header {padding:0 0 8pt}
+  nav {display:none}
+  .wrap {width:100%;max-width:none}
+  .hero,.row {display:block;padding:16pt 0}
+  .graph {margin-top:15pt}
+  .graph svg {max-width:300pt}
+  .button:first-child {color:var(--teal);background:transparent}
+  section+section {padding:14pt 0}
+  .graph,.counts,.row {break-inside:avoid}
+}
+
+section[id]{scroll-margin-top:16px}
+figure+p{margin-top:14px}
+@media(min-width:1120px){h1{font-size:clamp(44px,4.05vw,51px)}}
+.jump,.legend{font-size:14px;margin-top:14px;display:flex;gap:6px 18px;flex-wrap:wrap}
+.legend{margin:12px 0 7px;gap:0 16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span::before{display:block;content:"";background:var(--teal);width:10px;height:10px;border-radius:1px}
+.legend span+span::before{background:var(--rust)}
+fieldset{border:0;margin:0;padding:0;min-width:0;position:relative}
+legend{padding:0;margin:0 0 10px;font-size:17px;font-weight:600}
+.switch{display:inline-flex;cursor:pointer;align-items:center;justify-content:center;border-radius:4px;font-size:14px;padding:4px 14px;color:var(--teal);border:1px solid #8aafa8;margin-right:5px;line-height:1.6;background:var(--page)}
+.switch:hover{border-color:var(--teal)}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+input:checked+label{background:var(--teal);color:#fff;border-color:var(--teal)}
+input:focus-visible+label{outline:3px solid var(--rust);outline-offset:3px}
+#peak:checked~.valley,#valley:checked~.peak{display:none}
+.graph svg{width:100%;height:auto;margin:8px auto 8px;max-width:388px}
+.primes{font-size:14px;margin-top:10px;color:var(--muted);line-height:1.7}
+.exampleF{font-size:15px;margin:0;line-height:1.75}
+.case .small{margin-top:4px}
+.lead{max-width:31em}
+.formula{font:400 clamp(18px,2.1vw,22px)/1.8 var(--serif);padding:12px 16px;margin:16px 0;border-left:3px solid var(--teal);background:var(--wash)}
+.formula span{display:inline-block;white-space:nowrap}
+.tree{display:block;width:100%;max-width:535px;margin:24px auto 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anywhere}
+.hashes{font-size:12px;display:block;line-height:1.6;word-break:break-all}
+.reading{font-size:15px}
+.actions{flex-wrap:wrap}
+@media(max-width:380px){.button{font-size:14px;gap:.2em}.actions{gap:6px}.identity{font-size:19px}.graph{padding:16px 12px}.legend{gap:0 10px;font-size:13px}.primes{font-size:13px}.switch{padding:4px 10px}}
+@media print{.switch,.jump{display:none} .graph{break-inside:avoid} .graph svg{max-width:280px} a{color:inherit} .tree{max-width:360px} .counts,.row{break-inside:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="identity">
+    <svg viewBox="0 0 36 30" fill="none" stroke="#006863" stroke-width="2.6" aria-hidden="true">
+      <path d="M1 6h9v17h15V6h10"/><circle cx="17.5" cy="23" r="4" fill="#fbfaf6" stroke="#9f4525"/>
+    </svg>
+    King-ty
+  </div>
+  <nav aria-label="页面导航">
+    <a href="#statement">主定理</a>
+    <a href="#proof">证明思路</a>
+    <a href="#verification">验证范围</a>
+    <a href="./">预印本首页 ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <div class="meta">解析数论 · 预印本 v0.1.0 <time datetime="2026-12-28" lang="en">28 Dec 2026</time></div>
+      <h1 id="title" lang="en">Strong adjacent sign changes in linear combinations of consecutive prime gaps</h1>
+      <p class="lead">在三个连续素数间隔中，中间的间隔有时比两边都大，有时比两边都小。即使要求两侧的差都超过起始素数自然对数的任意固定正倍数，这两种情形仍各占正下比例。</p>
+      <div class="actions">
+        <a class="button" href="Sign-Changes-zh-v0.1.0.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 <span>PDF ↗</span></a>
+        <a class="button" href="Sign-Changes-v0.1.0.pdf" type="application/pdf" hreflang="en">英文全文 <span>PDF ↗</span></a>
+      </div>
+      <p class="small">AI 辅助研究 · 尚未经同行评审</p>
+      <div class="jump"><a href="Sign-Changes-v0.1.0.pdf#page=1">定理 1 · 英文稿第 1 页 ↗</a><a href="#verification">Lean 核验到哪一步？</a></div>
+    </div>
+    <div class="graph" id="example">
+      <fieldset>
+        <legend>同一起点，两列一起转向</legend>
+        <input type="radio" id="peak" name="example" checked><label class="switch" for="peak">局部峰</label>
+        <input type="radio" id="valley" name="example"><label class="switch" for="valley">局部谷</label>
+        <div class="legend"><span>素数间隔 g</span><span>前向势的逆平方根 t</span></div>
+        <div class="case peak">
+    <p class="primes">连续素数 &nbsp;2551、2557、2579、2591</p>
+    <svg viewBox="0 0 354 212" role="img" aria-labelledby="peakdesc" xmlns="http://www.w3.org/2000/svg"><title id="peakdesc">第 374 个素数起。间隔分别为 6、22、12，对应的前向势逆平方根约为 5.53、12.40、7.64。两列都在中间取得局部峰。</title><g font-family="Georgia,Times New Roman,serif" font-size="15" fill="#506571" text-anchor="middle"><path d="M28 183.0H348" stroke="#c0d3cd" stroke-width="1.5"/><text x="11" y="188.0" font-size="13">0</text><path d="M28 138.0H348" stroke="#c0d3cd" stroke-width="0.8"/><text x="11" y="143.0" font-size="13">10</text><path d="M28 93.0H348" stroke="#c0d3cd" stroke-width="0.8"/><text x="11" y="98.0" font-size="13">20</text><path d="M28 48.0H348" stroke="#c0d3cd" stroke-width="0.8"/><text x="11" y="53.0" font-size="13">30</text><rect x="45" y="156.00" width="28" height="27.00" rx="1.8" fill="#006863"/><text x="59" y="149.00" font-weight="600" fill="#006863">6</text><rect x="85" y="158.12" width="28" height="24.89" rx="1.8" fill="#a34625"/><text x="99" y="151.12" font-weight="600" fill="#a34625">5.53</text><text x="79" y="204" font-style="italic">n</text><rect x="153" y="84.00" width="28" height="99.00" rx="1.8" fill="#006863"/><text x="167" y="77.00" font-weight="600" fill="#006863">22</text><rect x="193" y="127.20" width="28" height="55.80" rx="1.8" fill="#a34625"/><text x="207" y="120.20" font-weight="600" fill="#a34625">12.40</text><text x="187" y="204" font-style="italic">n + 1</text><rect x="261" y="129.00" width="28" height="54.00" rx="1.8" fill="#006863"/><text x="275" y="122.00" font-weight="600" fill="#006863">12</text><rect x="301" y="148.62" width="28" height="34.38" rx="1.8" fill="#a34625"/><text x="315" y="141.62" font-weight="600" fill="#a34625">7.64</text><text x="295" y="204" font-style="italic">n + 2</text></g></svg>
+    <p class="exampleF"><b>从负到正</b>　<i>F</i><sub>g</sub> 的两次取值为 −16 和 +10。</p>
+    <p class="small">门槛约为 3.922。两列中，中央值与左右邻项的差的绝对值都超过 4.75。</p>
+  </div>
+        <div class="case valley">
+    <p class="primes">连续素数 &nbsp;9949、9967、9973、10007</p>
+    <svg viewBox="0 0 354 212" role="img" aria-labelledby="valleydesc" xmlns="http://www.w3.org/2000/svg"><title id="valleydesc">第 1227 个素数起。间隔分别为 18、6、34，对应的前向势逆平方根约为 12.13、5.70、16.63。两列都在中间取得局部谷。</title><g font-family="Georgia,Times New Roman,serif" font-size="15" fill="#506571" text-anchor="middle"><path d="M28 183.0H348" stroke="#c0d3cd" stroke-width="1.5"/><text x="11" y="188.0" font-size="13">0</text><path d="M28 138.0H348" stroke="#c0d3cd" stroke-width="0.8"/><text x="11" y="143.0" font-size="13">10</text><path d="M28 93.0H348" stroke="#c0d3cd" stroke-width="0.8"/><text x="11" y="98.0" font-size="13">20</text><path d="M28 48.0H348" stroke="#c0d3cd" stroke-width="0.8"/><text x="11" y="53.0" font-size="13">30</text><rect x="45" y="102.00" width="28" height="81.00" rx="1.8" fill="#006863"/><text x="59" y="95.00" font-weight="600" fill="#006863">18</text><rect x="85" y="128.41" width="28" height="54.59" rx="1.8" fill="#a34625"/><text x="99" y="121.41" font-weight="600" fill="#a34625">12.13</text><text x="79" y="204" font-style="italic">n</text><rect x="153" y="156.00" width="28" height="27.00" rx="1.8" fill="#006863"/><text x="167" y="149.00" font-weight="600" fill="#006863">6</text><rect x="193" y="157.35" width="28" height="25.65" rx="1.8" fill="#a34625"/><text x="207" y="150.35" font-weight="600" fill="#a34625">5.70</text><text x="187" y="204" font-style="italic">n + 1</text><rect x="261" y="30.00" width="28" height="153.00" rx="1.8" fill="#006863"/><text x="275" y="23.00" font-weight="600" fill="#006863">34</text><rect x="301" y="108.17" width="28" height="74.83" rx="1.8" fill="#a34625"/><text x="315" y="101.17" font-weight="600" fill="#a34625">16.63</text><text x="295" y="204" font-style="italic">n + 2</text></g></svg>
+    <p class="exampleF"><b>从正到负</b>　<i>F</i><sub>g</sub> 的两次取值为 +12 和 −28。</p>
+    <p class="small">门槛约为 4.603。两列中，中央值与左右邻项的差的绝对值都超过 6.42。</p>
+  </div>
+      </fieldset>
+      <details><summary>怎样核对这两个例子？</summary>
+        <p>取 <i>F</i><sub>z</sub>(<i>n</i>) = <i>z</i><sub>n</sub> − <i>z</i><sub>n+1</sub>，门槛取起始素数的自然对数的一半。峰和谷分别从第 374 和第 1227 个素数开始。图中 <i>t</i> 保留两位小数。计算先累加至 400 万，再以上界 1/(4,000,000 − <i>p</i><sub>i</sub>) 控制遗漏的逆平方和。两个例子只说明事件的含义。密度结论需要一般证明。</p>
+      </details>
+    </div>
+  </section>
+  <section class="row" id="statement" aria-labelledby="statementtitle">
+    <div><div class="label">01　主定理</div><h2 id="statementtitle">哪些系数组合会变号？</h2></div>
+    <div>
+      <p>记第 <i>i</i> 个素数为 <i>p</i><sub>i</sub>，相邻间隔为 <i>g</i><sub>i</sub>。把每个后续素数到 <i>p</i><sub>i</sub> 的距离取平方倒数，全部相加，所得的和称为前向势。再取这个和的逆平方根，得到 <i>t</i><sub>i</sub>。</p>
+      <p>固定任意有限实系数列，要求其中既有正数又有负数，允许出现零。把这组系数依次乘到从第 <i>n</i> 项起的连续若干项上并求和，记为 <i>F</i><sub>z</sub>(<i>n</i>)，其中 <i>z</i> 可以取 <i>g</i> 或 <i>t</i>。</p>
+      <p>任意固定 <i>B</i> &gt; 0。令 <i>H</i> = <i>B</i> log <i>p</i><sub>n</sub>，要求同一个 <i>n</i> 对 <i>g</i> 和 <i>t</i> 都满足下式。</p>
+      <div class="formula"><span><i>F</i><sub>z</sub>(<i>n</i>) &gt; <i>H</i>，</span> <span><i>F</i><sub>z</sub>(<i>n</i> + 1) &lt; −<i>H</i>。</span></div>
+      <p>每个充分大的区间 <span class="math">(<i>X</i>, 2<i>X</i>]</span> 内，满足条件的不同起始素数至少有 <span class="math"><i>cX</i>/log <i>X</i></span> 个，其中 <i>c</i> 为正常数。正负对调后同样成立。两种方向分别计数。以全部素数下标为分母，各自的比例下极限都大于零。</p>
+      <p>还可以要求两个窗口涉及的全部间隔都超过 <i>H</i>，任取两个不同位置，较大间隔都超过较小间隔的 <i>A</i> 倍，其中 <i>A</i> &gt; 1 预先任取。常数 <i>c</i> 可依赖系数、<i>A</i> 和 <i>B</i>。</p>
+    </div>
+  </section>
+  <section class="row" id="proof" aria-labelledby="prooftitle">
+    <div><div class="label">02　几何与符号</div><h2 id="prooftitle">怎样找到相邻的两步？</h2></div>
+    <div>
+      <p>把许多预留小区间排在二叉树的叶子上。筛法保证在足够多的平移中，许多叶子各有一个素数，块内其余位置排空。左右子树之间的那对相邻素数形成一个桥间隔。分界的等级越高，跨过它的桥间隔越大。</p>
+      <figure><svg class="tree" viewBox="0 0 640 177" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八个叶子全部占据，左右两个富节点的桥分别位于第 2、3 个点和第 6、7 个点之间。"><g font-family="Georgia,serif" font-size="17" font-style="italic"><path d="M320.0 19L168.0 60" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M320.0 19L472.0 60" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M168.0 60L92.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M168.0 60L244.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M472.0 60L396.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M472.0 60L548.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M92.0 101L54.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M92.0 101L130.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M244.0 101L206.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M244.0 101L282.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M396.0 101L358.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M396.0 101L434.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M548.0 101L510.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M548.0 101L586.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><circle cx="320.0" cy="19" r="5" fill="#006863"/><circle cx="168.0" cy="60" r="8" fill="#a34625" stroke="#fff" stroke-width="1.5"/><circle cx="472.0" cy="60" r="8" fill="#a34625" stroke="#fff" stroke-width="1.5"/><circle cx="92.0" cy="101" r="5" fill="#006863"/><circle cx="244.0" cy="101" r="5" fill="#006863"/><circle cx="396.0" cy="101" r="5" fill="#006863"/><circle cx="548.0" cy="101" r="5" fill="#006863"/><circle cx="54.0" cy="142" r="6" fill="#006863"/><circle cx="130.0" cy="142" r="6" fill="#006863"/><circle cx="206.0" cy="142" r="6" fill="#006863"/><circle cx="282.0" cy="142" r="6" fill="#006863"/><circle cx="358.0" cy="142" r="6" fill="#006863"/><circle cx="434.0" cy="142" r="6" fill="#006863"/><circle cx="510.0" cy="142" r="6" fill="#006863"/><circle cx="586.0" cy="142" r="6" fill="#006863"/><text x="168.0" y="45" text-anchor="middle" fill="#a34625">u</text><text x="472.0" y="45" text-anchor="middle" fill="#a34625">v</text><text x="54.0" y="165" text-anchor="middle" fill="#172f40">1</text><text x="130.0" y="165" text-anchor="middle" fill="#172f40">2</text><text x="206.0" y="165" text-anchor="middle" fill="#172f40">3</text><text x="282.0" y="165" text-anchor="middle" fill="#172f40">4</text><text x="358.0" y="165" text-anchor="middle" fill="#172f40">5</text><text x="434.0" y="165" text-anchor="middle" fill="#172f40">6</text><text x="510.0" y="165" text-anchor="middle" fill="#172f40">7</text><text x="586.0" y="165" text-anchor="middle" fill="#172f40">8</text></g></svg><figcaption>图示取两个系数、八个叶子全部占据。橙色节点各有左右两组素数，对应的桥间隔 <i>u</i> 和 <i>v</i> 分别跨过第 2、3 个点和第 6、7 个点之间的分界。横向距离只表示顺序。</figcaption></figure>
+      <p>当占据的叶子足够多时，可以找到两棵互不包含的子树。若有 <i>r</i> 个系数，每棵子树的根分界两侧都各有至少 <i>r</i> 个素数。每座桥都压过附近的间隔。滑动窗口时，两座桥都能分别对准正、负系数。</p>
+      <p>沿途每个窗口里，带非零系数的最大间隔决定两列的共同符号，且绝对值一直超过门槛。从第一座桥附近的正窗口走到第二座桥附近的负窗口，第一个负窗口的前一步必为正。反向同理。</p>
+      <div class="jump"><a href="Sign-Changes-v0.1.0.pdf#page=4">第 4 节 · 分界与间隔等级 ↗</a><a href="Sign-Changes-zh-v0.1.0.pdf#page=3">中文图解 ↗</a></div>
+    </div>
+  </section>
+  <section class="row" id="tail" aria-labelledby="tailtitle">
+    <div><div class="label">03　共同起点</div><h2 id="tailtitle">后面所有素数会改变符号吗？</h2></div>
+    <div>
+      <p>单看下一个素数就知道 <i>t</i><sub>i</sub> 至多等于 <i>g</i><sub>i</sub>。反过来，在选中的素数块右侧留一段无素数的保护区，用一个共同尾和控制区外所有素数的贡献。若预留了 <i>M</i> 个位置，全段内部间隔都满足下式。</p>
+      <div class="formula"><i>g</i><sub>i</sub> / √(<i>M</i> + 1) ≤ <i>t</i><sub>i</sub> ≤ <i>g</i><sub>i</sub>。</div>
+      <p>事先把间隔的等级拉得足够开，就能抵消这个因子。最后还要去除重复计数。每个素数所落入的平移窗口数至多是 log <i>X</i> 的常数倍。这一步给出不同起始素数的数量。</p>
+      <div class="jump"><a href="Sign-Changes-v0.1.0.pdf#page=5">第 5 节 · 保护区与尾部 ↗</a><a href="Sign-Changes-v0.1.0.pdf#page=7">不同起点的计数 ↗</a></div>
+    </div>
+  </section>
+  <section class="row" id="verification" aria-labelledby="verifytitle">
+    <div><div class="label">04　核验范围</div><h2 id="verifytitle">主定理还需要哪些假设？</h2></div>
+    <div>
+      <p>主定理在 Lean 4.36.0 中已形式化。除定理写出的系数和参数条件外，无需另加素数分布假设。第 2 节的短证明引用大间隔预印本的估计。形式化证明采用附录中的直接推导，使用 Mathlib 已证明的普通素数定理，未调用旧路线中未证的更强分布估计。</p>
+      <p>项目共 174 个 Lean 文件，核对了 1,454 条定理的公理依赖。从 <code>PaperStatement.sign_changes</code> 追踪到其中 168 个文件的 1,366 条定理。Lean 完成内核回放，Nanoda 和 Lean4Lean 复核了六项结果及依赖的同一份导出。</p>
+      <p>这些检查针对形式化的数学陈述。纸面结论与形式陈述是否相符、结论与先例的关系，仍需同行审阅。本版公开英文论文和中文导读，验证源码暂未公开。</p>
+      <p class="small">OpenAI 语言模型参与证明推导、形式化、写作和内部复核。本文未就组合结论主张优先权。</p>
+      <div class="jump"><a href="Sign-Changes-v0.1.0.pdf#page=17">附录 D · 格内平均 ↗</a><a href="Sign-Changes-v0.1.0.pdf#page=22">核验记录与参考文献 ↗</a></div>
+      <details><summary>下载文件的 SHA-256 校验值</summary>
+        <p>英文全文 <code class="hashes">1ec9a68da797f6b37850f7283efde805307c23bb29aa74fb1c8202b1d62df612</code></p>
+        <p>中文导读 <code class="hashes">b82311e3b1820649d834d1e60fd3c47664ef8643706674a19553bf4d36ba5f62</code></p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer><span>King-ty · 数论预印本</span><a href="prime-windows.html">欧拉函数的素数窗口 ↗</a><a href="./">返回预印本首页 ↗</a></footer>
+</div>
+</body>
+</html>
