@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Strong adjacent sign changes in linear combinations of consecutive prime gaps · King-ty</title>
-<meta name="description" content="连续素数间隔的相邻强变号。用两组连续素数看局部峰和谷，了解正下密度定理、前向势和 Lean 4.36 的验证范围。附英文预印本和中文导读。">
+<meta name="description" content="连续素数间隔的相邻强变号 v1.0-rc1。用三组连续素数比较两列的峰谷，了解任意预设对数门槛、与先例的区别和 Lean 4.36 的验证范围。附英文全文与中文导读。">
 <meta name="theme-color" content="#fbfaf6">
 <link rel="canonical" href="https://king-ty.github.io/liouville-transitions/sign-changes.html">
 <meta name="citation_title" content="Strong adjacent sign changes in linear combinations of consecutive prime gaps">
-<meta name="citation_publication_date" content="2026/12/28">
-<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Sign-Changes-v0.1.0.pdf">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Sign-Changes-v1.0-rc1.pdf">
 <meta name="citation_language" content="en">
 <link rel="icon" href="data:,">
 <style>
@@ -140,7 +140,12 @@ legend{padding:0;margin:0 0 10px;font-size:17px;font-weight:600}
 input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
 input:checked+label{background:var(--teal);color:#fff;border-color:var(--teal)}
 input:focus-visible+label{outline:3px solid var(--rust);outline-offset:3px}
-#peak:checked~.valley,#valley:checked~.peak{display:none}
+#peak:checked~.case:not(.peak),#valley:checked~.case:not(.valley),#apart:checked~.case:not(.apart){display:none}
+.versions{font-size:15px;color:var(--muted);margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.versions .jump{margin-top:9px}
+.versions strong{color:var(--ink)}
+@media(max-width:420px){.button span{font-size:11px}.switch{padding-inline:9px}}
+@media(max-width:355px){.button span{font-size:11px}.button{flex-direction:column;line-height:1.4}}
 .graph svg{width:100%;height:auto;margin:8px auto 8px;max-width:388px}
 .primes{font-size:14px;margin-top:10px;color:var(--muted);line-height:1.7}
 .exampleF{font-size:15px;margin:0;line-height:1.75}
@@ -169,6 +174,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anyw
   <nav aria-label="页面导航">
     <a href="#statement">主定理</a>
     <a href="#proof">证明思路</a>
+    <a href="#comparison">先例比较</a>
     <a href="#verification">验证范围</a>
     <a href="./">预印本首页 ↗</a>
   </nav>
@@ -176,21 +182,22 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anyw
 <main>
   <section class="hero" aria-labelledby="title">
     <div>
-      <div class="meta">解析数论 · 预印本 v0.1.0 <time datetime="2026-12-28" lang="en">28 Dec 2026</time></div>
+      <div class="meta">解析数论 · 预印本 v1.0-rc1 <time datetime="2026-12-29" lang="en">29 Dec 2026</time></div>
       <h1 id="title" lang="en">Strong adjacent sign changes in linear combinations of consecutive prime gaps</h1>
-      <p class="lead">在三个连续素数间隔中，中间的间隔有时比两边都大，有时比两边都小。即使要求两侧的差都超过起始素数自然对数的任意固定正倍数，这两种情形仍各占正下比例。</p>
+      <p class="lead">三个连续素数间隔可以形成峰或谷。把所有后续素数的距离也算进去，两列还能在同一处转向吗？即使事先任取对数门槛，要求两列的两侧落差都超过它，同步的峰和谷仍各占正下比例。</p>
       <div class="actions">
-        <a class="button" href="Sign-Changes-zh-v0.1.0.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 <span>PDF ↗</span></a>
-        <a class="button" href="Sign-Changes-v0.1.0.pdf" type="application/pdf" hreflang="en">英文全文 <span>PDF ↗</span></a>
+        <a class="button" href="Sign-Changes-zh-v1.0-rc1.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 <span>6 页 PDF ↗</span></a>
+        <a class="button" href="Sign-Changes-v1.0-rc1.pdf" type="application/pdf" hreflang="en">英文全文 <span>26 页 PDF ↗</span></a>
       </div>
       <p class="small">AI 辅助研究 · 尚未经同行评审</p>
-      <div class="jump"><a href="Sign-Changes-v0.1.0.pdf#page=1">定理 1 · 英文稿第 1 页 ↗</a><a href="#verification">Lean 核验到哪一步？</a></div>
+      <div class="jump"><a href="Sign-Changes-v1.0-rc1.pdf#page=1">定理 1 · 英文稿第 1 页 ↗</a><a href="#comparison">本版新增的比较</a><a href="#versions">版本记录</a></div>
     </div>
     <div class="graph" id="example">
       <fieldset>
-        <legend>同一起点，两列一起转向</legend>
+        <legend>同一起点，两列都转向吗？</legend>
         <input type="radio" id="peak" name="example" checked><label class="switch" for="peak">局部峰</label>
         <input type="radio" id="valley" name="example"><label class="switch" for="valley">局部谷</label>
+        <input type="radio" id="apart" name="example"><label class="switch" for="apart">不同步</label>
         <div class="legend"><span>素数间隔 g</span><span>前向势的逆平方根 t</span></div>
         <div class="case peak">
     <p class="primes">连续素数 &nbsp;2551、2557、2579、2591</p>
@@ -204,9 +211,15 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anyw
     <p class="exampleF"><b>从正到负</b>　<i>F</i><sub>g</sub> 的两次取值为 +12 和 −28。</p>
     <p class="small">门槛约为 4.603。两列中，中央值与左右邻项的差的绝对值都超过 6.42。</p>
   </div>
+        <div class="case apart">
+    <p class="primes">连续素数 &nbsp;732331、732373、732439、732449</p>
+    <svg viewBox="0 0 354 212" role="img" aria-labelledby="apartdesc" xmlns="http://www.w3.org/2000/svg"><title id="apartdesc">第 58964 个素数起。间隔为 42、66、10，前向势的逆平方根约为 27.45、27.27、8.07。间隔有峰，后一列一直下降。</title><g font-family="Georgia,Times New Roman,serif" font-size="15" fill="#506571" text-anchor="middle"><path d="M28 183.0H348" stroke="#c0d3cd" stroke-width="1.5"/><text x="11" y="188.0" font-size="13">0</text><path d="M28 138.0H348" stroke="#c0d3cd" stroke-width="0.8"/><text x="11" y="143.0" font-size="13">20</text><path d="M28 93.0H348" stroke="#c0d3cd" stroke-width="0.8"/><text x="11" y="98.0" font-size="13">40</text><path d="M28 48.0H348" stroke="#c0d3cd" stroke-width="0.8"/><text x="11" y="53.0" font-size="13">60</text><rect x="45" y="88.50" width="28" height="94.50" rx="1.8" fill="#006863"/><text x="59" y="81.50" font-weight="600" fill="#006863">42</text><rect x="85" y="121.24" width="28" height="61.76" rx="1.8" fill="#a34625"/><text x="99" y="114.24" font-weight="600" fill="#a34625">27.45</text><text x="79" y="204" font-style="italic">n</text><rect x="153" y="34.50" width="28" height="148.50" rx="1.8" fill="#006863"/><text x="167" y="27.50" font-weight="600" fill="#006863">66</text><rect x="193" y="121.64" width="28" height="61.36" rx="1.8" fill="#a34625"/><text x="207" y="114.64" font-weight="600" fill="#a34625">27.27</text><text x="187" y="204" font-style="italic">n + 1</text><rect x="261" y="160.50" width="28" height="22.50" rx="1.8" fill="#006863"/><text x="275" y="153.50" font-weight="600" fill="#006863">10</text><rect x="301" y="164.84" width="28" height="18.16" rx="1.8" fill="#a34625"/><text x="315" y="157.84" font-weight="600" fill="#a34625">8.07</text><text x="295" y="204" font-style="italic">n + 2</text></g></svg>
+    <p class="exampleF"><b>只有间隔形成峰</b>　<i>F</i><sub>g</sub> 从 −24 变成 +56。</p>
+    <p class="small">门槛约为 6.752。<i>t</i> 连续下降，<i>F</i><sub>t</sub> 两次都为正。单看间隔无法判定同步变号。</p>
+  </div>
       </fieldset>
-      <details><summary>怎样核对这两个例子？</summary>
-        <p>取 <i>F</i><sub>z</sub>(<i>n</i>) = <i>z</i><sub>n</sub> − <i>z</i><sub>n+1</sub>，门槛取起始素数的自然对数的一半。峰和谷分别从第 374 和第 1227 个素数开始。图中 <i>t</i> 保留两位小数。计算先累加至 400 万，再以上界 1/(4,000,000 − <i>p</i><sub>i</sub>) 控制遗漏的逆平方和。两个例子只说明事件的含义。密度结论需要一般证明。</p>
+      <details><summary>怎样核对这三个例子？</summary>
+        <p>取 <i>F</i><sub>z</sub>(<i>n</i>) = <i>z</i><sub>n</sub> − <i>z</i><sub>n+1</sub>，门槛取起始素数的自然对数的一半。三例依次从第 374、1227 和 58964 个素数开始。图中 <i>t</i> 保留两位小数。计算先累加至 400 万，再以上界 1/(4,000,000 − <i>p</i><sub>i</sub>) 控制遗漏的逆平方和。三例都满足间隔的 1.5 倍分离要求。第三例的纵轴刻度加倍。算例只说明事件的含义，密度结论需要一般证明。</p>
       </details>
     </div>
   </section>
@@ -228,7 +241,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anyw
       <figure><svg class="tree" viewBox="0 0 640 177" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八个叶子全部占据，左右两个富节点的桥分别位于第 2、3 个点和第 6、7 个点之间。"><g font-family="Georgia,serif" font-size="17" font-style="italic"><path d="M320.0 19L168.0 60" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M320.0 19L472.0 60" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M168.0 60L92.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M168.0 60L244.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M472.0 60L396.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M472.0 60L548.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M92.0 101L54.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M92.0 101L130.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M244.0 101L206.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M244.0 101L282.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M396.0 101L358.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M396.0 101L434.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M548.0 101L510.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M548.0 101L586.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><circle cx="320.0" cy="19" r="5" fill="#006863"/><circle cx="168.0" cy="60" r="8" fill="#a34625" stroke="#fff" stroke-width="1.5"/><circle cx="472.0" cy="60" r="8" fill="#a34625" stroke="#fff" stroke-width="1.5"/><circle cx="92.0" cy="101" r="5" fill="#006863"/><circle cx="244.0" cy="101" r="5" fill="#006863"/><circle cx="396.0" cy="101" r="5" fill="#006863"/><circle cx="548.0" cy="101" r="5" fill="#006863"/><circle cx="54.0" cy="142" r="6" fill="#006863"/><circle cx="130.0" cy="142" r="6" fill="#006863"/><circle cx="206.0" cy="142" r="6" fill="#006863"/><circle cx="282.0" cy="142" r="6" fill="#006863"/><circle cx="358.0" cy="142" r="6" fill="#006863"/><circle cx="434.0" cy="142" r="6" fill="#006863"/><circle cx="510.0" cy="142" r="6" fill="#006863"/><circle cx="586.0" cy="142" r="6" fill="#006863"/><text x="168.0" y="45" text-anchor="middle" fill="#a34625">u</text><text x="472.0" y="45" text-anchor="middle" fill="#a34625">v</text><text x="54.0" y="165" text-anchor="middle" fill="#172f40">1</text><text x="130.0" y="165" text-anchor="middle" fill="#172f40">2</text><text x="206.0" y="165" text-anchor="middle" fill="#172f40">3</text><text x="282.0" y="165" text-anchor="middle" fill="#172f40">4</text><text x="358.0" y="165" text-anchor="middle" fill="#172f40">5</text><text x="434.0" y="165" text-anchor="middle" fill="#172f40">6</text><text x="510.0" y="165" text-anchor="middle" fill="#172f40">7</text><text x="586.0" y="165" text-anchor="middle" fill="#172f40">8</text></g></svg><figcaption>图示取两个系数、八个叶子全部占据。橙色节点各有左右两组素数，对应的桥间隔 <i>u</i> 和 <i>v</i> 分别跨过第 2、3 个点和第 6、7 个点之间的分界。横向距离只表示顺序。</figcaption></figure>
       <p>当占据的叶子足够多时，可以找到两棵互不包含的子树。若有 <i>r</i> 个系数，每棵子树的根分界两侧都各有至少 <i>r</i> 个素数。每座桥都压过附近的间隔。滑动窗口时，两座桥都能分别对准正、负系数。</p>
       <p>沿途每个窗口里，带非零系数的最大间隔决定两列的共同符号，且绝对值一直超过门槛。从第一座桥附近的正窗口走到第二座桥附近的负窗口，第一个负窗口的前一步必为正。反向同理。</p>
-      <div class="jump"><a href="Sign-Changes-v0.1.0.pdf#page=4">第 4 节 · 分界与间隔等级 ↗</a><a href="Sign-Changes-zh-v0.1.0.pdf#page=3">中文图解 ↗</a></div>
+      <div class="jump"><a href="Sign-Changes-v1.0-rc1.pdf#page=5">第 4 节 · 分界与间隔等级 ↗</a><a href="Sign-Changes-zh-v1.0-rc1.pdf#page=3">中文图解 ↗</a></div>
     </div>
   </section>
   <section class="row" id="tail" aria-labelledby="tailtitle">
@@ -237,21 +250,35 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anyw
       <p>单看下一个素数就知道 <i>t</i><sub>i</sub> 至多等于 <i>g</i><sub>i</sub>。反过来，在选中的素数块右侧留一段无素数的保护区，用一个共同尾和控制区外所有素数的贡献。若预留了 <i>M</i> 个位置，全段内部间隔都满足下式。</p>
       <div class="formula"><i>g</i><sub>i</sub> / √(<i>M</i> + 1) ≤ <i>t</i><sub>i</sub> ≤ <i>g</i><sub>i</sub>。</div>
       <p>事先把间隔的等级拉得足够开，就能抵消这个因子。最后还要去除重复计数。每个素数所落入的平移窗口数至多是 log <i>X</i> 的常数倍。这一步给出不同起始素数的数量。</p>
-      <div class="jump"><a href="Sign-Changes-v0.1.0.pdf#page=5">第 5 节 · 保护区与尾部 ↗</a><a href="Sign-Changes-v0.1.0.pdf#page=7">不同起点的计数 ↗</a></div>
+      <div class="jump"><a href="Sign-Changes-v1.0-rc1.pdf#page=6">第 5 节 · 保护区与尾部 ↗</a><a href="Sign-Changes-v1.0-rc1.pdf#page=8">不同起点的计数 ↗</a><a href="Sign-Changes-zh-v1.0-rc1.pdf#page=4">中文算例与夹界 ↗</a></div>
+    </div>
+  </section>
+  <section class="row" id="comparison" aria-labelledby="comparetitle">
+    <div><div class="label">04　先例与贡献</div><h2 id="comparetitle">门槛由谁来定？</h2></div>
+    <div>
+      <p>设门槛为 <i>B</i> log <i>p</i><sub>n</sub>。<a href="https://doi.org/10.5281/zenodo.25158081" hreflang="en">Neroli 的三间隔定理</a>给出全部六种严格次序。可以先指定间隔的分离倍数和总跨度上限，再得到某个正的对数下限。</p>
+      <p>本版第 8–9 页把该文的筛法估计与<a href="https://arxiv.org/pdf/2111.08912v3#page=7" hreflang="en">素数元组上界</a>结合，推出短跨度下的双列同步变号。这个推导适用于任意混合正负系数，可以保证<strong>某个正的 <i>B</i></strong>。这是本稿根据已有估计作出的推论。</p>
+      <p>定理 1 允许<strong>先指定任意大的 <i>B</i></strong>。在同一对相邻窗口上，两列按同一方向越过门槛，全部间隔也要同时越过门槛并满足预设的两两分离。每个方向的正下密度常数都可以随门槛变化。</p>
+      <div class="jump"><a href="Sign-Changes-zh-v1.0-rc1.pdf#page=5">中文导读 · 先例表 ↗</a><a href="Sign-Changes-v1.0-rc1.pdf#page=8">英文稿 · 短跨度推导 ↗</a></div>
     </div>
   </section>
   <section class="row" id="verification" aria-labelledby="verifytitle">
-    <div><div class="label">04　核验范围</div><h2 id="verifytitle">主定理还需要哪些假设？</h2></div>
+    <div><div class="label">05　核验范围</div><h2 id="verifytitle">主定理还需要哪些假设？</h2></div>
     <div>
       <p>主定理在 Lean 4.36.0 中已形式化。除定理写出的系数和参数条件外，无需另加素数分布假设。第 2 节的短证明引用大间隔预印本的估计。形式化证明采用附录中的直接推导，使用 Mathlib 已证明的普通素数定理，未调用旧路线中未证的更强分布估计。</p>
-      <p>项目共 174 个 Lean 文件，核对了 1,454 条定理的公理依赖。从 <code>PaperStatement.sign_changes</code> 追踪到其中 168 个文件的 1,366 条定理。Lean 完成内核回放，Nanoda 和 Lean4Lean 复核了六项结果及依赖的同一份导出。</p>
-      <p>这些检查针对形式化的数学陈述。纸面结论与形式陈述是否相符、结论与先例的关系，仍需同行审阅。本版公开英文论文和中文导读，验证源码暂未公开。</p>
+      <p>本次从源码构建所需的 Mathlib 及其依赖。主工程的 174 个 Lean 文件与 v0.1.0 逐字节一致，共核对 1,454 条具名公开定理的公理依赖。从 <code>PaperStatement.sign_changes</code> 追踪到其中 168 个文件的 1,366 条定理。Lean 完成内核回放，Nanoda 和 Lean4Lean 复核了六项结果及依赖的同一份导出。</p>
+      <p>另将素数 2 编为第 0 项，直接写出两个变号方向，再证明两种编号下的级数与计数相符。两份陈述共用同一数学证明。上述检查在同一台机器上完成。</p>
+      <p>主证明的形式核验不涵盖第 5 节末用于比较先例的全部筛法输入。纸面推导和先例关系仍需独立审查。本站公开英文论文和中文导读，Lean 源码暂未公开。</p>
       <p class="small">OpenAI 语言模型参与证明推导、形式化、写作和内部复核。本文未就组合结论主张优先权。</p>
-      <div class="jump"><a href="Sign-Changes-v0.1.0.pdf#page=17">附录 D · 格内平均 ↗</a><a href="Sign-Changes-v0.1.0.pdf#page=22">核验记录与参考文献 ↗</a></div>
-      <details><summary>下载文件的 SHA-256 校验值</summary>
-        <p>英文全文 <code class="hashes">1ec9a68da797f6b37850f7283efde805307c23bb29aa74fb1c8202b1d62df612</code></p>
-        <p>中文导读 <code class="hashes">b82311e3b1820649d834d1e60fd3c47664ef8643706674a19553bf4d36ba5f62</code></p>
+      <div class="jump"><a href="Sign-Changes-v1.0-rc1.pdf#page=20">附录 D · 格内平均 ↗</a><a href="Sign-Changes-v1.0-rc1.pdf#page=25">附录 E · 形式陈述 ↗</a><a href="Sign-Changes-v1.0-rc1.pdf#page=26">核验记录与参考文献 ↗</a><a href="Sign-Changes-zh-v1.0-rc1.pdf#page=6">中文核验说明 ↗</a></div>
+      <details><summary>v1.0-rc1 下载文件的 SHA-256 校验值</summary>
+        <p>英文全文 <code class="hashes">163dec110916e766213f8fb6a50a39093eab572d780d99d065dc19359bc67ba2</code></p>
+        <p>中文导读 <code class="hashes">4601edcf0b22a42d29e99cdfac1c6431234d9a47c6f74b7f38394bbfa463275a</code></p>
       </details>
+      <div class="versions" id="versions">
+        <p><strong>2026 年 12 月 29 日　v1.0-rc1</strong>　主定理保持不变。补入短跨度比较、另一种编号的形式核对和一个不同步的算例。</p>
+        <div class="jump"><span>2026 年 12 月 28 日　初版 v0.1.0</span><a href="Sign-Changes-v0.1.0.pdf" type="application/pdf" hreflang="en">英文全文 · 22 页 ↗</a><a href="Sign-Changes-zh-v0.1.0.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 · 5 页 ↗</a></div>
+      </div>
     </div>
   </section>
 </main>
