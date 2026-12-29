@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Strong adjacent sign changes in linear combinations of consecutive prime gaps · King-ty</title>
-<meta name="description" content="连续素数间隔的相邻强变号 v1.0-rc1。用三组连续素数比较两列的峰谷，了解任意预设对数门槛、与先例的区别和 Lean 4.36 的验证范围。附英文全文与中文导读。">
+<meta name="description" content="连续素数间隔的相邻强变号 v1.0-rc2。从一个主导间隔得到两个方向的同步变号。可逐步移动窗口，核对先例与 Lean 4.36 的验证范围。附英文全文与中文导读。">
 <meta name="theme-color" content="#fbfaf6">
 <link rel="canonical" href="https://king-ty.github.io/liouville-transitions/sign-changes.html">
 <meta name="citation_title" content="Strong adjacent sign changes in linear combinations of consecutive prime gaps">
 <meta name="citation_publication_date" content="2026/12/29">
-<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Sign-Changes-v1.0-rc1.pdf">
+<meta name="citation_pdf_url" content="https://king-ty.github.io/liouville-transitions/Sign-Changes-v1.0-rc2.pdf">
 <meta name="citation_language" content="en">
 <link rel="icon" href="data:,">
 <style>
@@ -153,13 +153,40 @@ input:focus-visible+label{outline:3px solid var(--rust);outline-offset:3px}
 .lead{max-width:31em}
 .formula{font:400 clamp(18px,2.1vw,22px)/1.8 var(--serif);padding:12px 16px;margin:16px 0;border-left:3px solid var(--teal);background:var(--wash)}
 .formula span{display:inline-block;white-space:nowrap}
-.tree{display:block;width:100%;max-width:535px;margin:24px auto 0}
+
+.walk{margin-top:20px;padding:20px 22px 16px;border:1px solid var(--line);border-radius:5px;background:#fffefb;break-inside:avoid}
+.walk legend{font-size:16px;line-height:1.5}
+.walk label{font:500 17px/1 var(--sans);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:4px;border:1px solid #8aafa8;height:40px;width:min(15%,52px);margin-right:6px;color:var(--teal)}
+.walk label:hover{border-color:var(--teal);text-decoration:underline;text-underline-offset:.2em}
+.walk .slides{margin-top:18px}
+.choice{display:none}
+.rank-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0}
+.bar{text-align:center;position:relative;font:400 16px/1.5 var(--serif);color:var(--muted);padding:6px 0 3px}
+.bar b{display:block;height:28px;font:500 18px/28px var(--sans)}
+.bar span{display:block;margin-bottom:8px}
+.bar .track{height:132px;display:flex;align-items:end;justify-content:center;border-bottom:1px solid #9fb7b1}
+.bar i{display:block;width:53%;max-width:28px;background:#b4c6c8}
+.bar.inside{background:#e9f2ee}
+.bar.inside i{background:#94adaa}
+.bar.other i{background:var(--teal)}
+.bar.leading i{background:var(--rust)}
+.bar.other,.bar.other b{font-weight:700;color:var(--teal)}
+.bar.leading,.bar.leading b{font-weight:700;color:var(--rust)}
+.walk .explain{font-size:16px;font-weight:550;line-height:1.6;margin:14px 0 6px}
+.walk figcaption{font-size:14px;margin:0}
+@media(max-width:530px){.walk{padding:15px 11px}.bar .track{height:112px}.bar i{width:61%}.walk label{height:42px}.walk .explain{font-size:15px;min-height:3.2em}}
+@media print{.walk label,.walk legend{display:none}.bar i,.bar.inside{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#move0:checked~.slides .at0{display:block}
+#move1:checked~.slides .at1{display:block}
+#move2:checked~.slides .at2{display:block}
+#move3:checked~.slides .at3{display:block}
+#move4:checked~.slides .at4{display:block}
 code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anywhere}
 .hashes{font-size:12px;display:block;line-height:1.6;word-break:break-all}
 .reading{font-size:15px}
 .actions{flex-wrap:wrap}
 @media(max-width:380px){.button{font-size:14px;gap:.2em}.actions{gap:6px}.identity{font-size:19px}.graph{padding:16px 12px}.legend{gap:0 10px;font-size:13px}.primes{font-size:13px}.switch{padding:4px 10px}}
-@media print{.switch,.jump{display:none} .graph{break-inside:avoid} .graph svg{max-width:280px} a{color:inherit} .tree{max-width:360px} .counts,.row{break-inside:auto}}
+@media print{.switch,.jump{display:none} .graph{break-inside:avoid} .graph svg{max-width:280px} a{color:inherit} .counts,.row{break-inside:auto}}
 </style>
 </head>
 <body>
@@ -182,15 +209,15 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anyw
 <main>
   <section class="hero" aria-labelledby="title">
     <div>
-      <div class="meta">解析数论 · 预印本 v1.0-rc1 <time datetime="2026-12-29" lang="en">29 Dec 2026</time></div>
+      <div class="meta">解析数论 · 预印本 v1.0-rc2 <time datetime="2026-12-29" lang="en">29 Dec 2026</time></div>
       <h1 id="title" lang="en">Strong adjacent sign changes in linear combinations of consecutive prime gaps</h1>
       <p class="lead">三个连续素数间隔可以形成峰或谷。把所有后续素数的距离也算进去，两列还能在同一处转向吗？即使事先任取对数门槛，要求两列的两侧落差都超过它，同步的峰和谷仍各占正下比例。</p>
       <div class="actions">
-        <a class="button" href="Sign-Changes-zh-v1.0-rc1.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 <span>6 页 PDF ↗</span></a>
-        <a class="button" href="Sign-Changes-v1.0-rc1.pdf" type="application/pdf" hreflang="en">英文全文 <span>26 页 PDF ↗</span></a>
+        <a class="button" href="Sign-Changes-zh-v1.0-rc2.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 <span>8 页 PDF ↗</span></a>
+        <a class="button" href="Sign-Changes-v1.0-rc2.pdf" type="application/pdf" hreflang="en">英文全文 <span>28 页 PDF ↗</span></a>
       </div>
       <p class="small">AI 辅助研究 · 尚未经同行评审</p>
-      <div class="jump"><a href="Sign-Changes-v1.0-rc1.pdf#page=1">定理 1 · 英文稿第 1 页 ↗</a><a href="#comparison">本版新增的比较</a><a href="#versions">版本记录</a></div>
+      <div class="jump"><a href="Sign-Changes-v1.0-rc2.pdf#page=1">定理 1 · 英文稿第 1 页 ↗</a><a href="#proof">移动窗口看变号</a><a href="#comparison">先例比较</a><a href="#versions">版本记录</a></div>
     </div>
     <div class="graph" id="example">
       <fieldset>
@@ -235,13 +262,15 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anyw
     </div>
   </section>
   <section class="row" id="proof" aria-labelledby="prooftitle">
-    <div><div class="label">02　几何与符号</div><h2 id="prooftitle">怎样找到相邻的两步？</h2></div>
+    <div><div class="label">02　几何与符号</div><h2 id="prooftitle">一个主导间隔怎样给出两次变号？</h2></div>
     <div>
-      <p>把许多预留小区间排在二叉树的叶子上。筛法保证在足够多的平移中，许多叶子各有一个素数，块内其余位置排空。左右子树之间的那对相邻素数形成一个桥间隔。分界的等级越高，跨过它的桥间隔越大。</p>
-      <figure><svg class="tree" viewBox="0 0 640 177" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八个叶子全部占据，左右两个富节点的桥分别位于第 2、3 个点和第 6、7 个点之间。"><g font-family="Georgia,serif" font-size="17" font-style="italic"><path d="M320.0 19L168.0 60" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M320.0 19L472.0 60" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M168.0 60L92.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M168.0 60L244.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M472.0 60L396.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M472.0 60L548.0 101" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M92.0 101L54.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M92.0 101L130.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M244.0 101L206.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M244.0 101L282.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M396.0 101L358.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M396.0 101L434.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M548.0 101L510.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><path d="M548.0 101L586.0 142" stroke="#8eaaa3" stroke-width="1.5" fill="none"/><circle cx="320.0" cy="19" r="5" fill="#006863"/><circle cx="168.0" cy="60" r="8" fill="#a34625" stroke="#fff" stroke-width="1.5"/><circle cx="472.0" cy="60" r="8" fill="#a34625" stroke="#fff" stroke-width="1.5"/><circle cx="92.0" cy="101" r="5" fill="#006863"/><circle cx="244.0" cy="101" r="5" fill="#006863"/><circle cx="396.0" cy="101" r="5" fill="#006863"/><circle cx="548.0" cy="101" r="5" fill="#006863"/><circle cx="54.0" cy="142" r="6" fill="#006863"/><circle cx="130.0" cy="142" r="6" fill="#006863"/><circle cx="206.0" cy="142" r="6" fill="#006863"/><circle cx="282.0" cy="142" r="6" fill="#006863"/><circle cx="358.0" cy="142" r="6" fill="#006863"/><circle cx="434.0" cy="142" r="6" fill="#006863"/><circle cx="510.0" cy="142" r="6" fill="#006863"/><circle cx="586.0" cy="142" r="6" fill="#006863"/><text x="168.0" y="45" text-anchor="middle" fill="#a34625">u</text><text x="472.0" y="45" text-anchor="middle" fill="#a34625">v</text><text x="54.0" y="165" text-anchor="middle" fill="#172f40">1</text><text x="130.0" y="165" text-anchor="middle" fill="#172f40">2</text><text x="206.0" y="165" text-anchor="middle" fill="#172f40">3</text><text x="282.0" y="165" text-anchor="middle" fill="#172f40">4</text><text x="358.0" y="165" text-anchor="middle" fill="#172f40">5</text><text x="434.0" y="165" text-anchor="middle" fill="#172f40">6</text><text x="510.0" y="165" text-anchor="middle" fill="#172f40">7</text><text x="586.0" y="165" text-anchor="middle" fill="#172f40">8</text></g></svg><figcaption>图示取两个系数、八个叶子全部占据。橙色节点各有左右两组素数，对应的桥间隔 <i>u</i> 和 <i>v</i> 分别跨过第 2、3 个点和第 6、7 个点之间的分界。横向距离只表示顺序。</figcaption></figure>
-      <p>当占据的叶子足够多时，可以找到两棵互不包含的子树。若有 <i>r</i> 个系数，每棵子树的根分界两侧都各有至少 <i>r</i> 个素数。每座桥都压过附近的间隔。滑动窗口时，两座桥都能分别对准正、负系数。</p>
-      <p>沿途每个窗口里，带非零系数的最大间隔决定两列的共同符号，且绝对值一直超过门槛。从第一座桥附近的正窗口走到第二座桥附近的负窗口，第一个负窗口的前一步必为正。反向同理。</p>
-      <div class="jump"><a href="Sign-Changes-v1.0-rc1.pdf#page=5">第 4 节 · 分界与间隔等级 ↗</a><a href="Sign-Changes-zh-v1.0-rc1.pdf#page=3">中文图解 ↗</a></div>
+      <p>把预留格分组。组内相邻格的距离从左到右递减，组间距离更大，也从左到右递减。这个排列改自 <a href="https://doi.org/10.5281/zenodo.25158081" hreflang="en">Neroli 第 5 页</a>。筛法同时控制每格、每组和全部预留格的素数个数。</p>
+      <p>设系数列长为 <i>r</i>。从左往右找第一个至少有 <i>r</i> + 1 个素数的组。计数条件保证它后面还有至少 <i>r</i> 个素数。取这一组最后 <i>r</i> + 1 个素数，再取紧随其后的 <i>r</i> 个。得到 2<i>r</i> 个连续间隔，从 0 编号。前 <i>r</i> 个递减，第 <i>r</i> 号跨过组界，是全段最大的一项。</p>
+      <p>下面取 <i>r</i> = 5，系数为 <span class="math">(0, 1, 0, −1, 0)</span>。从起点 0 开始逐步向右移，观察第 5 号间隔乘到的系数怎样改变。</p>
+      <figure class="walk"><fieldset><legend>把窗口移到哪个起点？</legend><input type="radio" id="move0" name="position" aria-label="起点 0，第 1 号主导，符号为正" checked><label for="move0">0</label><input type="radio" id="move1" name="position" aria-label="起点 1，第 2 号主导，符号为正"><label for="move1">1</label><input type="radio" id="move2" name="position" aria-label="起点 2，第 5 号主导，符号为负"><label for="move2">2</label><input type="radio" id="move3" name="position" aria-label="起点 3，第 6 号主导，符号为负"><label for="move3">3</label><input type="radio" id="move4" name="position" aria-label="起点 4，第 5 号主导，符号为正"><label for="move4">4</label><div class="slides" aria-live="polite" aria-atomic="true"><div class="choice at0"><div class="rank-grid" aria-hidden="true"><div class="bar inside" data-gap="0"><span>0</span><div class="track"><i style="height:50%"></i></div><b>0</b></div><div class="bar inside leading" data-gap="1"><span>1</span><div class="track"><i style="height:40%"></i></div><b>+</b></div><div class="bar inside" data-gap="2"><span>2</span><div class="track"><i style="height:30%"></i></div><b>0</b></div><div class="bar inside other" data-gap="3"><span>3</span><div class="track"><i style="height:20%"></i></div><b>−</b></div><div class="bar inside" data-gap="4"><span>4</span><div class="track"><i style="height:10%"></i></div><b>0</b></div><div class="bar" data-gap="5"><span>5</span><div class="track"><i style="height:100%"></i></div><b></b></div><div class="bar" data-gap="6"><span>6</span><div class="track"><i style="height:90%"></i></div><b></b></div><div class="bar" data-gap="7"><span>7</span><div class="track"><i style="height:80%"></i></div><b></b></div><div class="bar" data-gap="8"><span>8</span><div class="track"><i style="height:70%"></i></div><b></b></div><div class="bar" data-gap="9"><span>9</span><div class="track"><i style="height:60%"></i></div><b></b></div></div><div class="explain">第 1 号减去第 3 号。第 1 号主导，两列都为正。</div></div><div class="choice at1"><div class="rank-grid" aria-hidden="true"><div class="bar" data-gap="0"><span>0</span><div class="track"><i style="height:50%"></i></div><b></b></div><div class="bar inside" data-gap="1"><span>1</span><div class="track"><i style="height:40%"></i></div><b>0</b></div><div class="bar inside leading" data-gap="2"><span>2</span><div class="track"><i style="height:30%"></i></div><b>+</b></div><div class="bar inside" data-gap="3"><span>3</span><div class="track"><i style="height:20%"></i></div><b>0</b></div><div class="bar inside other" data-gap="4"><span>4</span><div class="track"><i style="height:10%"></i></div><b>−</b></div><div class="bar inside" data-gap="5"><span>5</span><div class="track"><i style="height:100%"></i></div><b>0</b></div><div class="bar" data-gap="6"><span>6</span><div class="track"><i style="height:90%"></i></div><b></b></div><div class="bar" data-gap="7"><span>7</span><div class="track"><i style="height:80%"></i></div><b></b></div><div class="bar" data-gap="8"><span>8</span><div class="track"><i style="height:70%"></i></div><b></b></div><div class="bar" data-gap="9"><span>9</span><div class="track"><i style="height:60%"></i></div><b></b></div></div><div class="explain">第 2 号减去第 4 号。第 2 号主导，两列都为正。</div></div><div class="choice at2"><div class="rank-grid" aria-hidden="true"><div class="bar" data-gap="0"><span>0</span><div class="track"><i style="height:50%"></i></div><b></b></div><div class="bar" data-gap="1"><span>1</span><div class="track"><i style="height:40%"></i></div><b></b></div><div class="bar inside" data-gap="2"><span>2</span><div class="track"><i style="height:30%"></i></div><b>0</b></div><div class="bar inside other" data-gap="3"><span>3</span><div class="track"><i style="height:20%"></i></div><b>+</b></div><div class="bar inside" data-gap="4"><span>4</span><div class="track"><i style="height:10%"></i></div><b>0</b></div><div class="bar inside leading" data-gap="5"><span>5</span><div class="track"><i style="height:100%"></i></div><b>−</b></div><div class="bar inside" data-gap="6"><span>6</span><div class="track"><i style="height:90%"></i></div><b>0</b></div><div class="bar" data-gap="7"><span>7</span><div class="track"><i style="height:80%"></i></div><b></b></div><div class="bar" data-gap="8"><span>8</span><div class="track"><i style="height:70%"></i></div><b></b></div><div class="bar" data-gap="9"><span>9</span><div class="track"><i style="height:60%"></i></div><b></b></div></div><div class="explain">第 3 号减去第 5 号。第 5 号主导，两列都为负。</div></div><div class="choice at3"><div class="rank-grid" aria-hidden="true"><div class="bar" data-gap="0"><span>0</span><div class="track"><i style="height:50%"></i></div><b></b></div><div class="bar" data-gap="1"><span>1</span><div class="track"><i style="height:40%"></i></div><b></b></div><div class="bar" data-gap="2"><span>2</span><div class="track"><i style="height:30%"></i></div><b></b></div><div class="bar inside" data-gap="3"><span>3</span><div class="track"><i style="height:20%"></i></div><b>0</b></div><div class="bar inside other" data-gap="4"><span>4</span><div class="track"><i style="height:10%"></i></div><b>+</b></div><div class="bar inside" data-gap="5"><span>5</span><div class="track"><i style="height:100%"></i></div><b>0</b></div><div class="bar inside leading" data-gap="6"><span>6</span><div class="track"><i style="height:90%"></i></div><b>−</b></div><div class="bar inside" data-gap="7"><span>7</span><div class="track"><i style="height:80%"></i></div><b>0</b></div><div class="bar" data-gap="8"><span>8</span><div class="track"><i style="height:70%"></i></div><b></b></div><div class="bar" data-gap="9"><span>9</span><div class="track"><i style="height:60%"></i></div><b></b></div></div><div class="explain">第 4 号减去第 6 号。第 6 号主导，两列都为负。</div></div><div class="choice at4"><div class="rank-grid" aria-hidden="true"><div class="bar" data-gap="0"><span>0</span><div class="track"><i style="height:50%"></i></div><b></b></div><div class="bar" data-gap="1"><span>1</span><div class="track"><i style="height:40%"></i></div><b></b></div><div class="bar" data-gap="2"><span>2</span><div class="track"><i style="height:30%"></i></div><b></b></div><div class="bar" data-gap="3"><span>3</span><div class="track"><i style="height:20%"></i></div><b></b></div><div class="bar inside" data-gap="4"><span>4</span><div class="track"><i style="height:10%"></i></div><b>0</b></div><div class="bar inside leading" data-gap="5"><span>5</span><div class="track"><i style="height:100%"></i></div><b>+</b></div><div class="bar inside" data-gap="6"><span>6</span><div class="track"><i style="height:90%"></i></div><b>0</b></div><div class="bar inside other" data-gap="7"><span>7</span><div class="track"><i style="height:80%"></i></div><b>−</b></div><div class="bar inside" data-gap="8"><span>8</span><div class="track"><i style="height:70%"></i></div><b>0</b></div><div class="bar" data-gap="9"><span>9</span><div class="track"><i style="height:60%"></i></div><b></b></div></div><div class="explain">第 5 号减去第 7 号。第 5 号主导，两列都为正。</div></div></div></fieldset><figcaption>从 0 开始编号。柱高只表示相对等级。浅底框圈出窗口，底部标出系数，橙色柱对应带非零系数的位置中最大的间隔。</figcaption></figure>
+      <p>在起点 0、2、4，符号依次为正、负、正。起点 3 处最大的第 5 号间隔乘以零，要看第 6 号。实际的相邻变号发生在 1 到 2 和 3 到 4。</p>
+      <p>一般地，设第 <i>l</i> 项是首个非零系数，选它右边任一异号系数 <i>a</i><sub>j</sub>。在起点 0、<i>r</i> − <i>j</i>、<i>r</i> − <i>l</i>，主导系数依次是 <i>a</i><sub>l</sub>、<i>a</i><sub>j</sub>、<i>a</i><sub>l</sub>。沿途每个窗口的两列都同号并越过门槛。两段各取第一次换号，就得到两个方向。</p>
+      <div class="jump"><a href="Sign-Changes-v1.0-rc2.pdf#page=5">分组与选点 ↗</a><a href="Sign-Changes-v1.0-rc2.pdf#page=6">单个主导间隔的证明 ↗</a><a href="Sign-Changes-zh-v1.0-rc2.pdf#page=4">中文导读 · 窗口表 ↗</a></div>
     </div>
   </section>
   <section class="row" id="tail" aria-labelledby="tailtitle">
@@ -249,34 +278,37 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;overflow-wrap:anyw
     <div>
       <p>单看下一个素数就知道 <i>t</i><sub>i</sub> 至多等于 <i>g</i><sub>i</sub>。反过来，在选中的素数块右侧留一段无素数的保护区，用一个共同尾和控制区外所有素数的贡献。若预留了 <i>M</i> 个位置，全段内部间隔都满足下式。</p>
       <div class="formula"><i>g</i><sub>i</sub> / √(<i>M</i> + 1) ≤ <i>t</i><sub>i</sub> ≤ <i>g</i><sub>i</sub>。</div>
-      <p>事先把间隔的等级拉得足够开，就能抵消这个因子。最后还要去除重复计数。每个素数所落入的平移窗口数至多是 log <i>X</i> 的常数倍。这一步给出不同起始素数的数量。</p>
-      <div class="jump"><a href="Sign-Changes-v1.0-rc1.pdf#page=6">第 5 节 · 保护区与尾部 ↗</a><a href="Sign-Changes-v1.0-rc1.pdf#page=8">不同起点的计数 ↗</a><a href="Sign-Changes-zh-v1.0-rc1.pdf#page=4">中文算例与夹界 ↗</a></div>
+      <p>只要把间隔的比值拉得足够大，带非零系数的最大间隔就能同时决定两列的符号，并留下指定的裕量。每个起始素数来自至多常数倍 log <i>X</i> 个平移。扣除重复后，每个方向都得到足够多的不同起点。</p>
+      <p>保护区和尾界有实际作用。从素数 9 903 686 201 开始，间隔 90、182、24 满足 <i>A</i> = 2 和 <i>B</i> = 1 的全部普通间隔条件。两个间隔差为 −92 和 +158，但同一位置的两个 <i>t</i> 差都为正。这个算例已另用 Lean 验证。</p>
+      <div class="jump"><a href="Sign-Changes-v1.0-rc2.pdf#page=7">保护区与尾部 ↗</a><a href="Sign-Changes-v1.0-rc2.pdf#page=8">不同起点的计数 ↗</a><a href="Sign-Changes-zh-v1.0-rc2.pdf#page=7">一个不同步的峰 ↗</a></div>
     </div>
   </section>
   <section class="row" id="comparison" aria-labelledby="comparetitle">
     <div><div class="label">04　先例与贡献</div><h2 id="comparetitle">门槛由谁来定？</h2></div>
     <div>
-      <p>设门槛为 <i>B</i> log <i>p</i><sub>n</sub>。<a href="https://doi.org/10.5281/zenodo.25158081" hreflang="en">Neroli 的三间隔定理</a>给出全部六种严格次序。可以先指定间隔的分离倍数和总跨度上限，再得到某个正的对数下限。</p>
-      <p>本版第 8–9 页把该文的筛法估计与<a href="https://arxiv.org/pdf/2111.08912v3#page=7" hreflang="en">素数元组上界</a>结合，推出短跨度下的双列同步变号。这个推导适用于任意混合正负系数，可以保证<strong>某个正的 <i>B</i></strong>。这是本稿根据已有估计作出的推论。</p>
+      <p><a href="https://www.renyi.hu/~p_erdos/1948-05.pdf#page=7">Erdős 与 Turán</a> 在 1948 年宣布过线性数量级的变号结论。指数取 1 就是相邻间隔差的一半。该处未附计数证明。<a href="https://www.renyi.hu/~p_erdos/1948-07.pdf#page=1">Erdős 后来的定理 2</a> 分别计数正值和负值。</p>
+      <p><a href="https://doi.org/10.5281/zenodo.24771370">Yu 第一篇定理 1</a> 和<a href="https://doi.org/10.5281/zenodo.24803793">第二篇定理 1、推论 1</a> 已涵盖固定半径的峰谷。对完整素数列取半径一，就得到系数 (1, −1) 的普通间隔差在某个正对数裕量下相邻双向变号，各占正比例。这两篇还考虑了保留子列与较短区间。</p>
+      <p><a href="https://doi.org/10.5281/zenodo.25158081">Neroli 定理 4.4</a> 给出三个间隔的六种严格次序。预先指定分离倍数和总跨度上限后，能得到某个正的对数下限。英文稿第 8–9 页把该文的筛法引理与<a href="https://arxiv.org/pdf/2111.08912v3#page=7">素数元组上界</a>结合，另行推出任意混合系数在<strong>某个正的 <i>B</i></strong> 下的同步结论。</p>
       <p>定理 1 允许<strong>先指定任意大的 <i>B</i></strong>。在同一对相邻窗口上，两列按同一方向越过门槛，全部间隔也要同时越过门槛并满足预设的两两分离。每个方向的正下密度常数都可以随门槛变化。</p>
-      <div class="jump"><a href="Sign-Changes-zh-v1.0-rc1.pdf#page=5">中文导读 · 先例表 ↗</a><a href="Sign-Changes-v1.0-rc1.pdf#page=8">英文稿 · 短跨度推导 ↗</a></div>
+      <div class="jump"><a href="Sign-Changes-zh-v1.0-rc2.pdf#page=6">中文导读 · 先例表 ↗</a><a href="Sign-Changes-v1.0-rc2.pdf#page=8">短跨度推导 ↗</a><a href="Sign-Changes-v1.0-rc2.pdf#page=26">附录 F · 普通间隔的先例 ↗</a></div>
     </div>
   </section>
   <section class="row" id="verification" aria-labelledby="verifytitle">
     <div><div class="label">05　核验范围</div><h2 id="verifytitle">主定理还需要哪些假设？</h2></div>
     <div>
-      <p>主定理在 Lean 4.36.0 中已形式化。除定理写出的系数和参数条件外，无需另加素数分布假设。第 2 节的短证明引用大间隔预印本的估计。形式化证明采用附录中的直接推导，使用 Mathlib 已证明的普通素数定理，未调用旧路线中未证的更强分布估计。</p>
-      <p>本次从源码构建所需的 Mathlib 及其依赖。主工程的 174 个 Lean 文件与 v0.1.0 逐字节一致，共核对 1,454 条具名公开定理的公理依赖。从 <code>PaperStatement.sign_changes</code> 追踪到其中 168 个文件的 1,366 条定理。Lean 完成内核回放，Nanoda 和 Lean4Lean 复核了六项结果及依赖的同一份导出。</p>
-      <p>另将素数 2 编为第 0 项，直接写出两个变号方向，再证明两种编号下的级数与计数相符。两份陈述共用同一数学证明。上述检查在同一台机器上完成。</p>
-      <p>主证明的形式核验不涵盖第 5 节末用于比较先例的全部筛法输入。纸面推导和先例关系仍需独立审查。本站公开英文论文和中文导读，Lean 源码暂未公开。</p>
-      <p class="small">OpenAI 语言模型参与证明推导、形式化、写作和内部复核。本文未就组合结论主张优先权。</p>
-      <div class="jump"><a href="Sign-Changes-v1.0-rc1.pdf#page=20">附录 D · 格内平均 ↗</a><a href="Sign-Changes-v1.0-rc1.pdf#page=25">附录 E · 形式陈述 ↗</a><a href="Sign-Changes-v1.0-rc1.pdf#page=26">核验记录与参考文献 ↗</a><a href="Sign-Changes-zh-v1.0-rc1.pdf#page=6">中文核验说明 ↗</a></div>
-      <details><summary>v1.0-rc1 下载文件的 SHA-256 校验值</summary>
-        <p>英文全文 <code class="hashes">163dec110916e766213f8fb6a50a39093eab572d780d99d065dc19359bc67ba2</code></p>
-        <p>中文导读 <code class="hashes">4601edcf0b22a42d29e99cdfac1c6431234d9a47c6f74b7f38394bbfa463275a</code></p>
+      <p>主定理除了系数和参数条件，无需另加素数分布假设。英文稿第 2 节引用 <a href="https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026">OpenAI 的命题 4.2、5.1 和引理 5.4</a>。Lean 4.36.0 的证明按附录 B 至 D 先在格内平均，使用 Mathlib 的普通素数定理。没有调用旧路线中额外的分布假设。</p>
+      <p>本次按固定版本重建所需的 Mathlib 和 8 个依赖。主工程 174 个 Lean 文件中有 11 个因新证明修订，共核对 1,461 条具名公开定理的公理依赖。从 <code>PaperStatement.sign_changes</code> 追踪到 168 个文件的 1,373 条定理，包括分组过满的估计、主导间隔的选取和相邻双向变号。Lean 完成内核回放。Nanoda 和 Lean4Lean 复核了六项结果及依赖的同一份导出。</p>
+      <p>另将素数 2 编为第 0 项，显式写出两个方向，核对前向级数与两种计数。两份陈述共用同一数学证明。不同步的算例单独核对到主定理所用的事件定义。</p>
+      <p>第 5 节末和附录 F 中从已有文献作出的推导需要独立审查。形式验证不能判断全球首创。本站公开英文论文和中文导读，Lean 源码暂未公开。</p>
+      <p class="small">OpenAI 语言模型参与证明推导、形式化、写作和内部复核。本文尚未经同行评审，不主张优先权。</p>
+      <div class="jump"><a href="Sign-Changes-v1.0-rc2.pdf#page=20">附录 D · 格内平均 ↗</a><a href="Sign-Changes-v1.0-rc2.pdf#page=25">附录 E · 形式陈述 ↗</a><a href="Sign-Changes-v1.0-rc2.pdf#page=28">参考文献 ↗</a><a href="Sign-Changes-zh-v1.0-rc2.pdf#page=8">中文核验说明 ↗</a></div>
+      <details><summary>v1.0-rc2 下载文件的 SHA-256 校验值</summary>
+        <p>英文全文 <code class="hashes">fa158cfdc0946cfd8f0159fc6d67a8dd37a826d96a8d18b9d0f7faebe0fae702</code></p>
+        <p>中文导读 <code class="hashes">d0c2238583d8ebec0aebcba7e4b4d119512265292e15b9699a6c7c190702a4fc</code></p>
       </details>
       <div class="versions" id="versions">
-        <p><strong>2026 年 12 月 29 日　v1.0-rc1</strong>　主定理保持不变。补入短跨度比较、另一种编号的形式核对和一个不同步的算例。</p>
+        <p><strong>2026 年 12 月 29 日　v1.0-rc2</strong>　主定理不变。改用单个主导间隔，补齐分组估计、先例出处和同一起点的反例。</p>
+        <div class="jump"><span>2026 年 12 月 29 日　v1.0-rc1</span><a href="Sign-Changes-v1.0-rc1.pdf" type="application/pdf" hreflang="en">英文全文 · 26 页 ↗</a><a href="Sign-Changes-zh-v1.0-rc1.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 · 6 页 ↗</a></div>
         <div class="jump"><span>2026 年 12 月 28 日　初版 v0.1.0</span><a href="Sign-Changes-v0.1.0.pdf" type="application/pdf" hreflang="en">英文全文 · 22 页 ↗</a><a href="Sign-Changes-zh-v0.1.0.pdf" type="application/pdf" hreflang="zh-Hans">中文导读 · 5 页 ↗</a></div>
       </div>
     </div>
