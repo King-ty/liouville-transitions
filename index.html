@@ -131,6 +131,8 @@ footer a {display:inline-block;padding:4px 0}
 .update a:first-of-type{margin-right:auto;font-weight:600;text-decoration:none}
 .update a:last-child{font-size:14px}
 @media(max-width:780px){.update{gap:4px 12px}.update a:first-of-type{flex-basis:100%;order:1}.update a:last-child{margin-left:auto}}
+.update a[type="application/pdf"]{font-size:14px}
+@media(max-width:780px){.update[aria-label="连续素数间隔预印本"] a[type="application/pdf"]{order:2;margin-left:0}}
 </style>
 </head>
 <body>
@@ -150,9 +152,10 @@ footer a {display:inline-block;padding:4px 0}
   </nav>
 </header>
 <aside class="update" aria-label="连续素数间隔预印本">
-  <strong>预印本更新 · v1.0-rc2</strong>
+  <strong>预印本更新 · v1.0-rc3</strong>
   <a href="sign-changes.html">连续素数间隔的相邻强变号 ↗</a>
-  <a href="Sign-Changes-v1.0-rc2.pdf">英文全文 PDF ↗</a>
+  <a href="Sign-Changes-zh-v1.0-rc3.pdf" hreflang="zh-Hans" type="application/pdf">中文导读 PDF ↗</a>
+  <a href="Sign-Changes-v1.0-rc3.pdf" hreflang="en" type="application/pdf">英文全文 PDF ↗</a>
 </aside>
 <aside class="update" aria-label="新预印本">
   <strong>预印本更新 · v0.3.0</strong>
